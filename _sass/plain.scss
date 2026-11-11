@@ -21,6 +21,10 @@ body {
   margin: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  // 顶栏、内容、页脚按顺序竖排，内容短时页脚也能贴在视口底部。
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 img,
@@ -47,7 +51,9 @@ h2 {
 main {
   margin: 0 90px;
   display: flex;
-  height: 100%;
+  // 原来的 height:100% 在 body 改成 flex 列布局后会先把 main 撑成一整屏，
+  // 再把页脚顶到视口之外（短内容页尤其明显）。高度交给 flex-grow 决定。
+  flex: 1 0 auto;
 
   @media screen and (min-width: $bigScreenW) {
     margin: 0 auto;
@@ -89,6 +95,11 @@ main {
     @media screen and (min-width: $mobileW + 1) {
       position: fixed;
       max-width: 280px;
+      // 顶栏 = 8px 深灰条 + 98px 头部 + 1px 底边 = 107px。
+      // 侧栏是 fixed，不跟着文档流下移，必须手动让开顶栏，否则滚动时
+      // 侧栏内容会被顶栏压住，看起来像两块叠在一起。
+      top: 107px;
+      height: calc(100vh - 107px);
     }
     min-width: $leftWidth;
     justify-content: center;
@@ -329,7 +340,9 @@ table {
   }
 }
 
-footer {
+// 只隐藏原来 main 内的那份重复页脚；新的 .dm-site-footer 在 main 之外，
+// 不受这条规则影响。
+main > footer {
   display: none;
 }
 @media screen and (max-width: $mobileW) {

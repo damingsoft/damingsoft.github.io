@@ -12,18 +12,15 @@
 {%- endif -%}
 
 <body>
+  {%- comment -%}
+    主站统一顶栏。原来侧边栏也放着同一张 logo_daming.png（portfolio.png 与它
+    逐像素相同），顶栏加上之后会出现两个一模一样的 logo，所以侧栏改为纯文字标识。
+  {%- endcomment -%}
+  {%- include dm-header.html -%}
   <main class="container">
     <section class="about">
       <div class="about-header {{condensed_class}}">
       <div class="about-title">
-      <a href="https://www.damingsoft.com">
-        {% if site.plainwhite.portfolio_image_dark and site.plainwhite.dark_mode %}
-        <img class="light" src="{{site.baseurl }}/{{ site.plainwhite.portfolio_image }}" alt="{{ site.plainwhite.name }}" />
-        <img class="dark" src="{{site.baseurl }}/{{ site.plainwhite.portfolio_image_dark }}" alt="{{ site.plainwhite.name }}" />
-        {% else %}
-        <img src="{{site.baseurl }}/{{ site.plainwhite.portfolio_image }}" alt="{{ site.plainwhite.name }}" />
-        {% endif %}
-      </a>
       <h2 id="title">
         <a href="{{ "/" | relative_url }}">{{ site.plainwhite.name }}</a>
       </h2>
@@ -142,8 +139,10 @@
         于是导航会重复两遍。现在导航统一由 _includes/site-nav.html 在侧边栏渲染，
         这里不再输出。
       {%- endcomment -%}
-      <p class="about-footer {{condensed_class}}">&copy;
-        {{ "now" | date: "%Y" }}</p>
+      {%- comment -%}
+        版权、备案号、地址电话已移到 _includes/dm-footer.html（与主站一致），
+        侧边栏这里只保留社交图标和暗色模式开关，不再重复输出 © 年份。
+      {%- endcomment -%}
       {%- if site.plainwhite.dark_mode -%}
       <div class="about-footer {{condensed_class}}">
         <p>黑暗模式
@@ -161,10 +160,9 @@
     <section class="content">
       {{ content }}
     </section>
-    <footer class="{{condensed_class}}">
-      {{ footer }}
-    </footer>
   </main>
+  {%- comment -%} 主站统一页脚，位于 main 之外，全宽且贴在页面底部 {%- endcomment -%}
+  {%- include dm-footer.html -%}
   {% if site.plainwhite.dark_mode %}
   <script type="text/javascript" src="{{ "/assets/js/darkmode.js" | relative_url }}"></script>
   {% endif %}

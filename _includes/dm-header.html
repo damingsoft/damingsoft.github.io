@@ -1,0 +1,76 @@
+{%- comment -%}
+  主站统一顶栏。
+
+  内容、顺序、双语标签、下拉项都与 https://www.damingsoft.com/default.aspx
+  的 #topbg / #top / #menu 保持一致；配色取自该站的 css/common.css：
+    #3a3a3a 顶条、#f15a23 橙色、#666 中文、#959393 英文、#e5e6e7 分隔线。
+  下拉用 :hover / :focus-within 纯 CSS 实现，不引入主站那套 jQuery。
+
+  「公司」被标记为 current：主站把「技术博客」放在「公司」下拉里，
+  本站正是那个页面，所以公司频道始终处于选中态。
+{%- endcomment -%}
+<header class="dm-site-header" role="banner">
+  <div class="dm-topbg"></div>
+  <div class="dm-header-inner">
+    <a class="dm-logo" href="https://www.damingsoft.com/" title="杭州大名维森软件有限公司">
+      <img src="{{ '/assets/brand/logo_daming.png' | relative_url }}" alt="大名维森" width="176" height="30">
+    </a>
+    <span class="dm-logo-suffix">
+      <span class="dm-logo-suffix-cn">技术博客</span>
+      <span class="dm-logo-suffix-en">Developer Blog</span>
+    </span>
+
+    <nav class="dm-nav" aria-label="主站导航">
+      <ul>
+        <li class="dm-has-dropdown">
+          <a href="https://www.damingsoft.com/products/products.aspx" aria-haspopup="true">
+            <span class="menucn">产品</span><span class="menuen">Products</span>
+          </a>
+          <ul class="dm-dropdown dm-dropdown-wide">
+            <li>
+              <a href="https://www.damingsoft.com/products/dwt-overview.aspx">Dynamic Web TWAIN
+                <span class="menuen">基于浏览器的 TWAIN 扫描 SDK</span></a>
+            </li>
+            <li>
+              <a href="https://www.damingsoft.com/products/dbr-overview.aspx">Dynamsoft Barcode Reader
+                <span class="menuen">桌面及网络应用程序条码识别 SDK</span></a>
+            </li>
+            <li><a href="https://www.damingsoft.com/products/products.aspx">查看全部产品</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="https://www.damingsoft.com/Downloads.aspx">
+            <span class="menucn">下载</span><span class="menuen">Downloads</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.damingsoft.com/products/purchasing-process.aspx">
+            <span class="menucn">购买</span><span class="menuen">Purchase</span>
+          </a>
+        </li>
+        <li class="dm-has-dropdown is-current">
+          <a href="https://www.damingsoft.com/AboutUs.aspx" aria-haspopup="true">
+            <span class="menucn">公司</span><span class="menuen">Company</span>
+          </a>
+          <ul class="dm-dropdown">
+            <li><a href="https://www.damingsoft.com/AboutUs.aspx">关于我们
+              <span class="menuen">About Us</span></a></li>
+            <li><a href="https://www.damingsoft.com/CompanyCulture.aspx">公司文化
+              <span class="menuen">Company Culture</span></a></li>
+            <li><a href="https://www.damingsoft.com/JobOpportunity.aspx">工作机会
+              <span class="menuen">Job Opportunity</span></a></li>
+            <li><a href="https://www.damingsoft.com/Recruitment.aspx">校园招聘
+              <span class="menuen">Recruitment</span></a></li>
+            <li class="is-current"><a href="{{ '/' | relative_url }}">技术博客
+              <span class="menuen">Technology Blog</span></a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="https://www.damingsoft.com/ContactUs.aspx">
+            <span class="menucn">联系我们</span><span class="menuen">Contact Us</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
