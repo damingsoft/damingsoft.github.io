@@ -1,0 +1,47 @@
+{{- /*
+  JSON-LD 调度器（由 partials/head.html 引入）。
+  每个页面按类型输出互不冲突的实体：
+    首页        Organization + WebSite（带站内搜索 SearchAction）
+    文章        BlogPosting + BreadcrumbList + FAQPage（有 faq 时）
+    列表页      BreadcrumbList + ItemList（当前页文章）
+    词条页      BreadcrumbList + ItemList（当前页文章）
+    /demos/     BreadcrumbList + ItemList(WebApplication × N) + FAQPage
+    分类/标签   BreadcrumbList + ItemList（全站文章）
+    其他页      BreadcrumbList（有标题时）
+*/ -}}
+{{- $items := slice -}}
+{{- if eq .Kind "home" -}}
+  {{ partial "schemas/website.html" . }}
+{{- else if eq .Kind "404" -}}
+{{- else if and .IsPage (eq .Section "posts") -}}
+  {{ partial "schemas/blog-posting.html" . }}
+  {{- $items = slice (dict "name" "首页" "url" "/") -}}
+  {{- with .GetTerms "category" }}{{ $items = $items | append (dict "name" (index . 0).LinkTitle "url" (index . 0).RelPermalink) }}{{ end -}}
+  {{- $items = $items | append (dict "name" .Title) -}}
+  {{ partial "schemas/breadcrumb.html" (dict "items" $items) }}
+  {{ partial "schemas/faq.html" . }}
+{{- else if eq .Kind "term" -}}
+  {{- $plural := .Data.Plural -}}
+  {{- $items = slice (dict "name" "首页" "url" "/") -}}
+  {{- if eq $plural "category" -}}
+    {{- $items = $items | append (dict "name" "分类" "url" ("categories/" | relURL)) -}}
+  {{- else -}}
+    {{- $items = $items | append (dict "name" "标签" "url" ("tags/" | relURL)) -}}
+  {{- end -}}
+  {{- $items = $items | append (dict "name" .Title) -}}
+  {{ partial "schemas/breadcrumb.html" (dict "items" $items) }}
+  {{ partial "schemas/item-list.html" (dict "posts" .Paginator.Pages "name" (printf "%s：%s" (cond (eq $plural "category") "分类" "标签") .Title) "description" .Summary) }}
+{{- else if eq .Type "all-articles" -}}
+  {{ partial "schemas/breadcrumb.html" (dict "items" (slice (dict "name" "首页" "url" "/") (dict "name" .Title))) }}
+  {{ partial "schemas/item-list.html" (dict "posts" (.Paginate (partial "listing-posts.html" .)).Pages "name" .Title "description" .Description) }}
+{{- else if eq .Type "demos" -}}
+  {{ partial "schemas/breadcrumb.html" (dict "items" (slice (dict "name" "首页" "url" "/") (dict "name" .Title))) }}
+  {{ partial "schemas/demo-list.html" . }}
+  {{ partial "schemas/faq.html" . }}
+{{- else if or (eq .Type "categories") (eq .Type "tags") -}}
+  {{ partial "schemas/breadcrumb.html" (dict "items" (slice (dict "name" "首页" "url" "/") (dict "name" .Title))) }}
+  {{ partial "schemas/item-list.html" (dict "posts" (where site.RegularPages "Section" "posts") "name" .Title "description" .Description) }}
+{{- else if eq .Type "search" -}}
+{{- else if .Title -}}
+  {{ partial "schemas/breadcrumb.html" (dict "items" (slice (dict "name" "首页" "url" "/") (dict "name" .Title))) }}
+{{- end -}}

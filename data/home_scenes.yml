@@ -1,0 +1,116 @@
+# 首页 hero 场景标签页的数据源（layouts/partials/home-banner.html）。
+#
+# 与 codepool 的 _data/home_scenes.yml 同构：按「读者来干什么」把同一批工具
+# 分成五幕，首屏回答「我要做什么」，而不是罗列 SDK 家族名。每个 tab 最多渲染
+# 8 张卡片，超出时面板右上角出现「查看全部」链接指向 /demos/#<category>。
+#
+# 字段：
+#   key        锚点 id 与 tab id 后缀（ASCII）
+#   label      标签文字
+#   blurb      标签栏下方的一句说明
+#   category   data/demo_categories.yml 里的 key，决定「全部」链接落点
+#   more_label 「查看全部」链接文字（不写数量：目录会增长）
+#   tools      slug（必须存在于 data/demos.yml）+ 一行中文说明
+
+- key: scan
+  label: 扫描条码
+  blurb: 摄像头、图片、视频或 PDF 输入，输出解码文本、码制与位置框。
+  category: scanner
+  more_label: 全部扫描工具
+  tools:
+    - slug: driver-license-scanner
+      line: 读取 AAMVA PDF417 驾照条码并解析为持证人字段
+    - slug: gs1-barcode-scanner
+      line: 把 GS1 元素串解析为 AI、日期与批号
+    - slug: boarding-pass-scanner
+      line: 解析 IATA BCBP 登机牌条码中的旅客、航班与座位字段
+    - slug: mrz-scanner
+      line: 护照、身份证与签证 MRZ 解析为结构化字段，附数据集基准
+    - slug: barcode-scanner
+      line: 摄像头、图片、视频、PDF / TIFF 读一维码与二维码，带基准模式
+    - slug: emv-qr-scanner
+      line: 逐字段解析支付二维码，含 CRC 校验
+    - slug: vin-barcode-scanner
+      line: VIN 车架号条码，校验位、WMI、年款与工厂代码一并给出
+    - slug: upc-barcode-lookup
+      line: 解码 UPC / EAN，校验校验位并查询商品信息
+
+- key: ids
+  label: 读取证件与 MRZ
+  blurb: 护照、身份证与驾照，转成可用的结构化字段。
+  category: scanner
+  more_label: 全部扫描工具
+  tools:
+    - slug: driver-license-scanner
+      line: 读取 AAMVA PDF417 驾照条码并解析为持证人字段
+    - slug: mrz-scanner
+      line: 护照、身份证与签证 MRZ 解析为结构化字段，附数据集基准
+    - slug: barcode-mrz-document-scanner
+      line: 纯 JavaScript 页面里同时做条码、MRZ 与文档边缘检测
+    - slug: angular-barcode-mrz-document-scanner
+      line: 同一套扫描器用 Angular 构建，带文档查看
+    - slug: blazor-barcode-mrz-document-scanner
+      line: 同一套扫描器用 Blazor WebAssembly 与 C# 互操作构建
+
+- key: documents
+  label: 扫描文档
+  blurb: TWAIN 扫描仪、多页采集、PDF 合并、标注与文件检查。
+  category: document-tools
+  more_label: 全部文档工具
+  tools:
+    - slug: web-twain-scanner
+      line: 通过本地 Dynamic Web TWAIN 服务驱动 TWAIN、WIA、ICA 与 SANE 扫描仪
+    - slug: file-viewer
+      line: 打开前先看清真实类型、尺寸、EXIF 与页数
+    - slug: multi-document-capture
+      line: 自动拍摄多页文档，导出 PDF、图片或长图
+    - slug: document-converter
+      line: 合并 PDF、Word 与图片，本地完成旋转、裁剪、滤镜与导出
+    - slug: pdf-image-annotation
+      line: 在 PDF 与图片上标注、脱敏、盖章与检测边缘
+    - slug: pdf-form-filler
+      line: 填写 AcroForm PDF、添加签名，导出可编辑或扁平化的副本
+
+- key: generate
+  label: 生成测试数据
+  blurb: 合法的条码、MRZ、登机牌与证件，校验位算好，下载即用。
+  category: generator
+  more_label: 全部生成工具
+  tools:
+    - slug: driver-license-generator
+      line: 覆盖 71 个辖区的 AAMVA PDF417 驾照条码
+    - slug: vin-barcode-generator
+      line: 带校验位的合法 VIN，渲染为 Code 39、Code 128、QR 或 Data Matrix
+    - slug: mrz-generator
+      line: ICAO 9303 MRZ 字符串与合成证件数据集
+    - slug: boarding-pass-generator
+      line: IATA BCBP 登机牌条码，支持 PDF417、Aztec、QR 或 Data Matrix
+    - slug: gs1-barcode-generator
+      line: 生成 GS1 元素串与标签，并给出扫描器应得的结果
+    - slug: barcode-qrcode-generator
+      line: 13 种码制，外加带真值的退化压力测试数据集
+    - slug: emv-qr-generator
+      line: EMVCo 支付二维码，TLV 载荷加 CRC-16
+    - slug: tax-stamp-generator
+      line: 合成税票与烟草追溯码载荷
+
+- key: debug
+  label: 调优与调试
+  blurb: 条码为什么扫不出来，以及识读器在每一步看到了什么。
+  category: developer-tools
+  more_label: 全部调试工具
+  tools:
+    - slug: qr-error-correction-visualizer
+      line: 损伤 QR 符号，看 Reed-Solomon 纠错预算如何耗尽
+    - slug: barcode-scanability-analyzer
+      line: 解码前先测对比度、边缘、光照与空白区
+    - slug: barcode-structure
+      line: EAN-13、Code 128、Code 39、ITF-14 与 QR 的交互式结构图解
+    - slug: gs1-2d-pos-test-lab
+      line: 双标识商品收银演练，验证「一次扫描只算一件」
+    - slug: barcode-parameter-tuner
+      line: 找出丢掉条码的处理阶段，改一组参数，量化结果
+    - slug: barcode-localization-comparator
+      line: 同一张图上对比经典形状规则与神经网络定位，再看生产列表
+    - slug: pdf417-error-correction-visualizer
+      line: 损伤 PDF417 符号，看它的纠错预算如何耗尽

@@ -1,0 +1,896 @@
+# 在线演示工具注册表 —— 中文站唯一数据源
+#
+# 页面、首页区块、JSON-LD（ItemList）、llms.txt、sitemap.xml 都从本文件读取，
+# 新增一个工具只需要在这里加一条记录。
+#
+# 上游清单：https://www.dynamsoft.com/codepool/demos/ —— 该页面是完整列表，
+# 本文件与它一一对应。同步时逐条核对 <slug>、updated、tags 与教程链接；
+# 卡片上的描述在上游被截断，完整描述在页面的 JSON-LD（ItemList）里。
+#
+# 字段说明：
+#   slug            英文目录名，与 https://www.dynamsoft.com/codepool/demos/<slug>/ 对应
+#   title           中文名称（用于页面标题与卡片）
+#   title_en        英文名称（用于对照，便于读者在英文文档中检索）
+#   category        _data/demo_categories.yml 中的 key，决定分组
+#   url             工具线上地址（绝对路径，托管在 Dynamsoft CDN）
+#   image           卡片缩略图（本站本地副本，避免中国读者加载境外大图）
+#   description     中文一句话说明，写给读者，也方便 AI 引擎直接引用
+#   capabilities    中文能力标签
+#   updated         上游更新时间，YYYY-MM-DD
+#   tutorial        英文版配套教程（codepool 原文）
+#   related_posts   本站中文教程的 URL 列表；第一条作为卡片主推教程，
+#                   同时让这些文章页底部自动出现「在线演示」入口
+#
+# 注意：这些工具使用 Dynamsoft SDK，许可证绑定域名，因此本站以「导航 + 中文说明」
+# 的方式引入，不复制工具本体。这样既不会破坏许可证校验，也避免维护重复代码。
+
+- slug: barcode-scanner
+  title: 在线条码扫描器
+  title_en: Online Barcode Scanner
+  category: scanner
+  url: https://www.dynamsoft.com/codepool/demos/barcode-scanner/
+  image: /assets/demos/barcode-scanner.jpg
+  description: >-
+    从摄像头实时画面、JPG/PNG/GIF 图片、多页 PDF 与 TIFF 文档或 MP4/WebM/MOV 视频文件中
+    识别一维码与二维码，支持识别结果框选标记、自定义扫描模板；也可以录一段摄像头画面，
+    再把这段视频回放给同一个解码器。基准测试模式对一整批图片按真值打分——召回、准确、
+    码制一致性与框重叠——也可以直接读入条码生成器导出的数据集 ZIP（里面自带期望值）。
+  capabilities:
+    - 条码
+    - 视频识别
+    - 录制回放
+    - PDF / TIFF
+    - 基准测试
+    - 真值评分
+  updated: '2026-10-21'
+  tutorial: https://www.dynamsoft.com/codepool/web-html5-app-javascript-barcode-scanner.html
+  related_posts:
+    - /javascript-barcode-scanner-online/
+    - /remix-barcode-qr-code-scanner/
+    - /qr-code-reading-benchmark-and-comparison/
+    - /scan-ean-upc-and-its-add-on-javascript/
+    - /Dynamsoft-Fast-Barcode-Scanning/
+    - /barcode-benchmark-credibility-and-synthetic-dataset/
+    - /web-live-barcode-benchmark-dynamsoft-vs-scandit/
+
+- slug: barcode-mrz-document-scanner
+  title: 条码 / MRZ / 文档综合扫描器
+  title_en: Online Barcode, MRZ and Document Scanner
+  category: scanner
+  url: https://www.dynamsoft.com/codepool/demos/barcode-mrz-document-scanner/
+  image: /assets/demos/barcode-mrz-document-scanner.jpg
+  description: >-
+    上传一张图片或打开摄像头，同时完成三件事：解码条码、解析护照与身份证的 MRZ 机读区、
+    检测并矫正文档边框。适合一次性验证多种数据采集能力。
+  capabilities:
+    - 条码
+    - MRZ
+    - 文档检测
+  updated: '2026-09-11'
+  tutorial: https://www.dynamsoft.com/codepool/javascript-scan-barcode-mrz-document.html
+  related_posts:
+    - /barcode-mrz-document-scanner-javascript/
+    - /vin-scanner-in-html5-barcode-ocr/
+    - /scan-id-card-via-camera-web-app/
+    - /id-card-flatbed-scanner-web-app/
+
+# 下面两条是上面那个综合扫描器的框架移植版：能力集合相同，换成了 Angular / Blazor
+# 的实现，多出来的两块 TWAIN 示例需要桌面浏览器和 Dynamic Web TWAIN 本地服务。
+# 放在基座后面，读者一眼能看出是同一个工具的不同技术栈版本。
+- slug: angular-barcode-mrz-document-scanner
+  title: 在线 Angular 条码 / MRZ / 文档扫描器
+  title_en: Online Angular Barcode, MRZ and Document Scanner
+  category: scanner
+  url: https://www.dynamsoft.com/codepool/demos/angular-barcode-mrz-document-scanner/
+  image: /assets/demos/angular-barcode-mrz-document-scanner.jpg
+  description: >-
+    综合扫描器的 Angular 实现：解码条码、解析护照与身份证的 MRZ 机读区、检测并矫正文档边框，
+    并支持查看与标注扫描件。其中两个 TWAIN / SANE / ICA 扫描仪示例需要桌面浏览器和
+    Dynamic Web TWAIN 本地服务，其余功能在手机上同样可用。
+  capabilities:
+    - Angular
+    - 条码
+    - MRZ
+    - 文档检测
+    - 标注
+  updated: '2026-10-13'
+  tutorial: https://www.dynamsoft.com/codepool/angular-barcode-qr-code-scanner.html
+  related_posts:
+    - /barcode-mrz-document-scanner-javascript/
+    - /pdf-annotation-redaction-browser/
+    - /passport-mrz-scanner-javascript/
+    - /scan-id-card-via-camera-web-app/
+
+- slug: blazor-barcode-mrz-document-scanner
+  title: 在线 Blazor 条码 / MRZ / 文档扫描器
+  title_en: Online Blazor Barcode, MRZ and Document Scanner
+  category: scanner
+  url: https://www.dynamsoft.com/codepool/demos/blazor-barcode-mrz-document-scanner/
+  image: /assets/demos/blazor-barcode-mrz-document-scanner.jpg
+  description: >-
+    综合扫描器的 Blazor WebAssembly 实现：解码条码、解析护照与身份证的 MRZ 机读区、
+    检测并矫正文档边框、查看与标注扫描件，并可通过 TWAIN / WIA / SANE 扫描仪把纸质件数字化。
+    其中两个 TWAIN 示例需要桌面浏览器并安装 Dynamic Web TWAIN 本地服务。
+  capabilities:
+    - Blazor
+    - C#
+    - 条码
+    - MRZ
+    - 文档检测
+  updated: '2026-10-13'
+  tutorial: https://www.dynamsoft.com/codepool/dotnet-blazor-barcode-qr-reader-scanner.html
+  related_posts:
+    - /web-document-scanner-with-blazor/
+    - /barcode-mrz-document-scanner-javascript/
+    - /asp-net-core-document-cropping/
+    - /passport-mrz-scanner-javascript/
+
+- slug: mrz-scanner
+  title: 在线 MRZ 与护照扫描器
+  title_en: Online MRZ & Passport Scanner
+  category: scanner
+  url: https://www.dynamsoft.com/codepool/demos/mrz-scanner/
+  image: /assets/demos/mrz-scanner.jpg
+  description: >-
+    识别护照与身份证件上的 MRZ 机读区文字，解析成姓名、国籍、证件号码、有效期等结构化字段，
+    同时检测证件边框并裁剪出证件照；输入可以是图片、PDF、多页 TIFF 或摄像头实时取景，
+    还能把一整套合成数据集按生成时的真值跑一遍基准评测。
+  capabilities:
+    - MRZ
+    - 护照
+    - 证件照提取
+    - PDF / TIFF
+    - 基准测试
+  updated: '2026-09-21'
+  tutorial: https://www.dynamsoft.com/codepool/extract-structured-data-photos-from-passports-javascript.html
+  related_posts:
+    - /passport-mrz-scanner-javascript/
+    - /nextjs-mrz-scanner/
+    - /electron-passport-scanner-desktop-app/
+    - /usb-camera-android-mrz-scanner/
+    - /oracle-apex-mrz-scanner/
+
+- slug: multi-document-capture
+  title: 在线多页文档扫描器
+  title_en: Online Multi-Page Document Scanner
+  category: scanner
+  url: https://www.dynamsoft.com/codepool/demos/multi-document-capture/
+  image: /assets/demos/multi-document-capture.jpg
+  description: >-
+    用摄像头或图片文件连续采集多页文档：实时边缘检测、基于画面稳定度的自动拍摄、透视校正、
+    页面重新排序与色彩滤镜，最后导出为 PDF 或图片，全过程在浏览器内完成。
+  capabilities:
+    - 文档扫描
+    - 自动拍摄
+    - 导出 PDF
+  updated: '2026-09-11'
+  tutorial: https://www.dynamsoft.com/codepool/build-multi-page-document-scanner-web-app.html
+  related_posts:
+    - /multi-page-document-scanner-web/
+    - /efficient-bulk-document-scanning-web-app/
+    - /scan-to-pdf-camera-react/
+    - /vue-scan-to-pdf-camera/
+    - /mobile-document-scanning-in-html5/
+
+- slug: pdf-image-annotation
+  title: 在线 PDF 与图像标注工作台
+  title_en: Online PDF & Image Annotation Studio
+  category: document-tools
+  url: https://www.dynamsoft.com/codepool/demos/pdf-image-annotation/
+  image: /assets/demos/pdf-image-annotation.jpg
+  description: >-
+    打开 PDF 与图片，追加扫描页或拍照页，跨页搜索全文，自动检测文档边缘、读取条码与 MRZ，
+    用原生文档工具栏做标注与涂黑脱敏，最后导出为可编辑或扁平化的 PDF、PNG、JPEG 或多页 TIFF。
+  capabilities:
+    - PDF
+    - 标注
+    - 涂黑脱敏
+    - 全文搜索
+    - 摄像头
+    - 条码
+    - MRZ
+  updated: '2026-10-12'
+  tutorial: https://www.dynamsoft.com/codepool/build-pdf-image-annotation-document-viewer.html
+  related_posts:
+    - /pdf-annotation-redaction-browser/
+    - /pdf-annotations-scanned-document-javascript/
+    - /burn-annotation-to-pdf-page-javascript/
+    - /pdf-creating-viewing-and-annotating-in-react/
+    - /pdf-creating-viewing-and-annotating-in-vue/
+    - /how-to-embed-pdf-in-html/
+
+- slug: driver-license-scanner
+  title: 在线驾照条码扫描器
+  title_en: Online Driver License Scanner
+  category: scanner
+  url: https://www.dynamsoft.com/codepool/demos/driver-license-scanner/
+  image: /assets/demos/driver-license-scanner.jpg
+  description: >-
+    用摄像头或图片扫描驾照上的 PDF417 条码，按 AAMVA 规范解析出姓名、出生日期、住址、
+    驾照号码和有效期等结构化字段，解析过程全部在浏览器本地完成。
+  capabilities:
+    - 条码
+    - PDF417
+    - AAMVA
+    - 证件解析
+  updated: '2026-09-11'
+  tutorial: https://www.dynamsoft.com/codepool/javascript-driver-license-pdf417-scanner-web.html
+  related_posts:
+    - /driver-license-pdf417-aamva-scanner/
+    - /scan-id-card-via-camera-web-app/
+    - /react-native-id-card-scanner/
+    - /nextjs-id-card-scanner-camera/
+
+- slug: driver-license-generator
+  title: 在线驾照条码生成器
+  title_en: Online Driver License Generator
+  category: generator
+  url: https://www.dynamsoft.com/codepool/demos/driver-license-generator/
+  image: /assets/demos/driver-license-generator.jpg
+  description: >-
+    为美国、加拿大和墨西哥共 71 个辖区生成符合 AAMVA 规范的合成 PDF417 驾照条码，
+    可预览证件正反面并下载 PNG，用于测试驾照扫描器的解析逻辑。
+  capabilities:
+    - 生成器
+    - PDF417
+    - AAMVA
+    - 测试数据
+  updated: '2026-09-11'
+  tutorial: https://www.dynamsoft.com/codepool/generate-aamva-driver-license-barcode-javascript.html
+  related_posts:
+    - /aamva-driver-license-barcode-generator/
+    - /generate-and-decode-vector-pdf-barcode/
+    - /online-shipping-label-generator/
+
+- slug: mrz-generator
+  title: 在线 MRZ 机读区生成器
+  title_en: Online MRZ Generator & Synthetic Test Dataset
+  category: generator
+  url: https://www.dynamsoft.com/codepool/demos/mrz-generator/
+  image: /assets/demos/mrz-generator.jpg
+  description: >-
+    生成符合 ICAO 9303 标准的护照、身份证和签证 MRZ 字符串（含正确校验位），
+    可一键填入随机示例数据，并在 HTML5 canvas 上渲染模拟证件预览；也可以按固定种子
+    批量造一套合成证件图：旋转、透视、模糊、运动模糊、眩光、噪点与 JPEG 压缩都可调，
+    每张图都保留真值字段与校验位，最后打包成 ZIP，直接喂给 MRZ 扫描器做基准评测。
+  capabilities:
+    - MRZ
+    - 生成器
+    - ICAO 9303
+    - 合成数据集
+    - 真值标注
+  updated: '2026-11-04'
+  tutorial: https://www.dynamsoft.com/codepool/free-online-mrz-generator.html
+  related_posts:
+    - /icao-9303-mrz-generator-javascript/
+    - /nextjs-mrz-scanner/
+    - /mrz-text-scanner-in-jetpack-compose/
+
+- slug: barcode-qrcode-generator
+  title: 在线条码与二维码生成器
+  title_en: Online Barcode & QR Code Generator
+  category: generator
+  url: https://www.dynamsoft.com/codepool/demos/barcode-qrcode-generator/
+  image: /assets/demos/barcode-qrcode-generator.jpg
+  description: >-
+    把文本编码为 QR Code、Data Matrix、PDF417、Aztec、MaxiCode、DotCode、EAN-13、
+    Code 128、Code 39 等条码，最多可在同一张画布上排布 36 个符号，并下载 PNG 用于测试扫码应用；
+    还能按固定种子生成一套加了模糊、运动模糊、旋转、透视、眩光、噪点与 JPEG 压缩的压力测试图，
+    每张都带真值标注，打包成 ZIP 供扫描器基准测试使用。
+  capabilities:
+    - 生成器
+    - 二维码
+    - 批量排布
+    - 压力测试
+    - 真值标注
+  updated: '2026-09-17'
+  tutorial: https://www.dynamsoft.com/codepool/chrome-extension-barcode-qr-code-generator.html
+  related_posts:
+    - /javascript-barcode-qrcode-generator/
+    - /online-qr-code-generator/
+    - /vcard-qrcode-generation-and-scanning-javascript/
+    - /python-qr-code-generator/
+    - /barcode-benchmark-credibility-and-synthetic-dataset/
+
+- slug: gs1-barcode-scanner
+  title: 在线 GS1 条码扫描器
+  title_en: Online GS1 Barcode Scanner
+  category: gs1
+  url: https://www.dynamsoft.com/codepool/demos/gs1-barcode-scanner/
+  image: /assets/demos/gs1-barcode-scanner.jpg
+  description: >-
+    扫描 GS1 DataBar、GS1 DataMatrix、GS1 QR Code、GS1-128 与 ITF-14 等商品条码，按应用标识符
+    （AI）表把元素串拆成 GTIN、有效期、批次、序列号、重量、价格等具名字段，并校验 GTIN / SSCC / GLN
+    的校验位。
+  capabilities:
+    - GS1
+    - 应用标识符
+    - 校验位
+    - 条码
+  updated: '2026-09-16'
+  tutorial: https://www.dynamsoft.com/codepool/scan-and-parse-gs1-barcode.html
+  related_posts:
+    - /gs1-barcode-scanner-application-identifiers/
+    - /read-binary-data-from-barcode/
+    - /zxing-mlkit-dynamsoft-barcode-scanner/
+    - /qr-code-reading-benchmark-and-comparison/
+
+- slug: gs1-barcode-generator
+  title: 在线 GS1 条码生成器
+  title_en: Online GS1 Barcode Generator
+  category: gs1
+  url: https://www.dynamsoft.com/codepool/demos/gs1-barcode-generator/
+  image: /assets/demos/gs1-barcode-generator.jpg
+  description: >-
+    按真实业务场景组合出符合规范的 GS1 元素串，自动计算 GTIN / SSCC / GLN 校验位，校验 AI 长度规则与
+    配对约束，渲染成 DataBar、DataMatrix、GS1-128 等 12 种符号并导出标签 PNG，同时列出「扫描器应该
+    返回什么」作为比对基准。
+  capabilities:
+    - GS1
+    - 生成器
+    - 校验位
+    - 测试数据
+  updated: '2026-09-16'
+  tutorial: https://www.dynamsoft.com/codepool/generate-gs1-barcode-javascript.html
+  related_posts:
+    - /gs1-barcode-generator-javascript/
+    - /online-qr-code-generator/
+    - /generate-and-decode-vector-pdf-barcode/
+    - /read-binary-data-from-barcode/
+
+# GS1 这一组的第三个工具把前面两条串起来：生成器造带真值的双标识商品，
+# 收银台演练按 2027 年零售 POS 的规则决定「这一下该算一件还是两件」，最后还能现场解码核对。
+- slug: gs1-2d-pos-test-lab
+  title: 在线 GS1 二维条码 POS 收银演练
+  title_en: Online GS1 2D Retail POS Test Lab
+  category: gs1
+  url: https://www.dynamsoft.com/codepool/demos/gs1-2d-pos-test-lab/
+  image: /assets/demos/gs1-2d-pos-test-lab.jpg
+  description: >-
+    把双标识商品放进一个可玩的二维收银台，演练零售 POS 在 2027 年前要处理的判断：五个引导关卡分别
+    覆盖只扫 EAN-13、只扫 GS1 Digital Link 二维码、两种码同时出现且内容一致、同款商品两件、
+    以及 GTIN 冲突；也可以在自己的沙盒里自由搭配商品、载体、二维码载荷与夹具数据。每一次收银台
+    的去重与放行决定都会逐步展开成决策记录，生成的标签或自己上传的图片还能现场解码核对，
+    最后导出测试标签、夹具数据与 JSON / CSV 报告。全程用画布模拟，不需要实体扫描枪。
+  capabilities:
+    - GS1 Digital Link
+    - 收银台去重
+    - 引导关卡
+    - SDK 图像解码
+    - 测试报告
+  updated: '2026-11-04'
+  tutorial: https://www.dynamsoft.com/codepool/gs1-2d-barcode-pos-readiness-2027.html
+  related_posts:
+    - /gs1-2d-pos-test-lab/
+    - /gs1-barcode-generator-javascript/
+    - /gs1-barcode-scanner-application-identifiers/
+    - /scan-ean-upc-and-its-add-on-javascript/
+
+- slug: boarding-pass-scanner
+  title: 在线登机牌条码扫描器
+  title_en: Online Boarding Pass Scanner
+  category: scanner
+  url: https://www.dynamsoft.com/codepool/demos/boarding-pass-scanner/
+  image: /assets/demos/boarding-pass-scanner.jpg
+  description: >-
+    用摄像头或图片扫描登机牌上的 IATA BCBP 条码（PDF417、Aztec、QR Code 或 Data Matrix），
+    解析出乘客姓名、订座记录 PNR、航线、航班号、座位、行李与常旅客等字段，并对条码内容做
+    八项结构校验，解析过程全部在浏览器本地完成。
+  capabilities:
+    - 条码
+    - IATA BCBP
+    - PDF417
+    - Aztec
+    - 结构化解析
+  updated: '2026-09-18'
+  tutorial: https://www.dynamsoft.com/codepool/read-boarding-pass-barcode-javascript.html
+  related_posts:
+    - /javascript-barcode-scanner-online/
+    - /generate-and-decode-vector-pdf-barcode/
+
+- slug: boarding-pass-generator
+  title: 在线登机牌条码生成器
+  title_en: Online Boarding Pass Generator
+  category: generator
+  url: https://www.dynamsoft.com/codepool/demos/boarding-pass-generator/
+  image: /assets/demos/boarding-pass-generator.jpg
+  description: >-
+    为 1 到 4 个航段合成符合 IATA BCBP 规范的登机牌条码（乘客、PNR、航线、航班、座位、行李），
+    渲染成 PDF417、Aztec、QR Code 或 Data Matrix 并给出纸质 / 电子登机牌预览；下载 PNG 的同时
+    列出「规范扫描器应该返回什么」作为比对基准。
+  capabilities:
+    - 生成器
+    - IATA BCBP
+    - 测试数据
+    - 字段真值
+  updated: '2026-09-18'
+  tutorial: https://www.dynamsoft.com/codepool/generate-boarding-pass-barcode-javascript.html
+  related_posts:
+    - /javascript-barcode-qrcode-generator/
+    - /generate-and-decode-vector-pdf-barcode/
+
+# VIN / EMV 生成器与上面的登机牌生成器是同一路数：造合法数据 + 给出「扫描器应该返回什么」。
+- slug: vin-barcode-generator
+  title: 在线 VIN 车架号条码生成器
+  title_en: Online VIN Barcode Generator
+  category: generator
+  url: https://www.dynamsoft.com/codepool/demos/vin-barcode-generator/
+  image: /assets/demos/vin-barcode-generator.jpg
+  description: >-
+    按北美（FMVSS 115）或欧洲（ISO 3779）标准预设构造合法的 17 位 VIN：第 9 位校验位随输入
+    实时重算并提供一键修正，也可以直接生成随机 VIN；渲染成真实 VIN 标签使用的 Code 39，
+    或 Code 128、QR Code、Data Matrix，下载 PNG 用于测试扫码逻辑。不依赖 SDK 与许可证，
+    与在线 VIN 条码扫描器配套使用。
+  capabilities:
+    - 生成器
+    - VIN
+    - Code 39
+    - 校验位
+    - 测试数据
+  updated: '2026-10-10'
+  tutorial: https://www.dynamsoft.com/codepool/vin-barcode-generator-scanner-javascript.html
+  related_posts:
+    - /vin-scanner-in-html5-barcode-ocr/
+    - /android-vin-scanner/
+    - /generate-and-decode-vector-pdf-barcode/
+
+- slug: emv-qr-generator
+  title: 在线 EMV 支付二维码生成器
+  title_en: Online EMV QR Code Generator
+  category: generator
+  url: https://www.dynamsoft.com/codepool/demos/emv-qr-generator/
+  image: /assets/demos/emv-qr-generator.jpg
+  description: >-
+    用表单构造 EMVCo 商户收款二维码——静态码或动态码，任意 ISO 4217 币种——按规范组装
+    TLV 载荷、CRC-16 校验和与升序标签。随机填充会造出合法但虚构的商户数据，每个渲染出的
+    符号都会用 Dynamsoft Barcode Reader 回读一遍，证明它确实能被扫出来。
+    仅供测试：真实钱包会拒绝这些虚构账户。
+  capabilities:
+    - 生成器
+    - EMV QR
+    - CRC-16
+    - 测试数据
+    - 回读验证
+  updated: '2026-10-19'
+  tutorial: https://www.dynamsoft.com/codepool/emv-qr-code-generator-scanner-javascript.html
+  related_posts:
+    - /online-qr-code-generator/
+    - /read-binary-data-from-barcode/
+    - /javascript-barcode-qrcode-generator/
+    - /generate-and-decode-vector-pdf-barcode/
+
+- slug: upc-barcode-lookup
+  title: 在线 UPC 商品条码查询
+  title_en: Online UPC Barcode Lookup
+  category: scanner
+  url: https://www.dynamsoft.com/codepool/demos/upc-barcode-lookup/
+  image: /assets/demos/upc-barcode-lookup.jpg
+  description: >-
+    从图片解码 UPC-A、UPC-E、EAN-13、EAN-8 商品条码：校验校验位、把 UPC-E 还原成 UPC-A、
+    解析 GS1 前缀对应的国家或地区，并到 Open Food Facts / Open Products Facts 开放数据库查询
+    商品信息；也可以直接输入条码号走同样的流程。页面打开时会自动解码内置示例。
+  capabilities:
+    - 条码
+    - UPC / EAN
+    - 校验位
+    - GS1 前缀
+    - 商品查询
+  updated: '2026-10-09'
+  related_posts:
+    - /upc-barcode-lookup/
+    - /scan-ean-upc-and-its-add-on-javascript/
+    - /javascript-barcode-scanner-online/
+
+- slug: isbn-barcode-lookup
+  title: 在线 ISBN 图书条码查询
+  title_en: Online ISBN Barcode Lookup
+  category: scanner
+  url: https://www.dynamsoft.com/codepool/demos/isbn-barcode-lookup/
+  image: /assets/demos/isbn-barcode-lookup.jpg
+  description: >-
+    用摄像头或图片识别图书封面的 Bookland EAN-13 条码：校验 ISBN-13 校验位、在 ISBN-10 与
+    ISBN-13 之间互转（mod-11 校验与 X 校验位）、解析注册组，并到 Open Library 与 Google Books
+    查询图书信息；也支持直接输入 ISBN。页面打开时会自动解码内置示例。
+  capabilities:
+    - 条码
+    - ISBN
+    - ISBN-10 与 ISBN-13
+    - 图书查询
+  updated: '2026-10-09'
+  related_posts:
+    - /isbn-barcode-lookup/
+    - /react-native-isbn-scanner/
+    - /scan-ean-upc-and-its-add-on-javascript/
+
+# VIN 与 EMV 这两条同属「先解码、再按规范拆字段」的扫描器：除了认码，
+# 还各自带一层规范校验（VIN 校验位 / EMV 的 CRC-16），所以排在 UPC / ISBN 查询之后。
+- slug: vin-barcode-scanner
+  title: 在线 VIN 车架号条码扫描器
+  title_en: Online VIN Barcode Scanner
+  category: scanner
+  url: https://www.dynamsoft.com/codepool/demos/vin-barcode-scanner/
+  image: /assets/demos/vin-barcode-scanner.jpg
+  description: >-
+    用摄像头或图片解码车辆 VIN 条码——北美 VIN 标签上常见的 Code 39，以及 Code 128、
+    QR Code、Data Matrix——剥离带前导 I 的 18 位进口前缀写法，校验北美校验位，
+    并把 WMI、产地、车型年份、装配厂和流水号解析成结构化字段。
+    只读条码：车身钢印或铭牌上刻印的 VIN 字符不在识别范围内。
+  capabilities:
+    - VIN
+    - Code 39
+    - 校验位
+    - 结构化解析
+    - 摄像头
+  updated: '2026-10-10'
+  tutorial: https://www.dynamsoft.com/codepool/vin-barcode-generator-scanner-javascript.html
+  related_posts:
+    - /vin-scanner-in-html5-barcode-ocr/
+    - /android-vin-scanner/
+    - /read-binary-data-from-barcode/
+    - /javascript-barcode-scanner-online/
+
+- slug: emv-qr-scanner
+  title: 在线 EMV 支付二维码扫描器
+  title_en: Online EMV QR Code Scanner
+  category: scanner
+  url: https://www.dynamsoft.com/codepool/demos/emv-qr-scanner/
+  image: /assets/demos/emv-qr-scanner.jpg
+  description: >-
+    用摄像头扫描 EMVCo 商户收款二维码，也可以从图片、截图或粘贴的载荷字符串读取：
+    先校验 CRC-16 校验和，再把每个 TLV 字段逐一解析并命名——币种、商户类别码、
+    静态码与动态码、以及嵌套的商户账户模板。金额被篡改会当场校验失败，
+    并有一个模拟钱包展示这些字段驱动的付款界面，全程在浏览器内解码、不上传数据。
+  capabilities:
+    - EMV QR
+    - CRC-16
+    - TLV 解析
+    - 结构化解析
+    - 摄像头
+  updated: '2026-10-19'
+  tutorial: https://www.dynamsoft.com/codepool/emv-qr-code-generator-scanner-javascript.html
+  related_posts:
+    - /javascript-barcode-scanner-online/
+    - /read-binary-data-from-barcode/
+    - /online-qr-code-generator/
+    - /qr-code-reading-benchmark-and-comparison/
+
+- slug: document-converter
+  title: 在线文档转换工作台
+  title_en: Online Document Converter
+  category: document-tools
+  url: https://www.dynamsoft.com/codepool/demos/document-converter/
+  image: /assets/demos/document-converter.jpg
+  description: >-
+    在浏览器里合并 PDF、Word 与图片，编辑文本，按精确像素坐标旋转、加滤镜、缩放与裁剪；
+    可拍摄摄像头照片或追加扫描仪页面，最后在本地导出 PDF 或 Word。使用实体扫描仪采集时，
+    需要桌面浏览器、扫描仪驱动并安装 Dynamic Web TWAIN 本地服务。
+  capabilities:
+    - PDF
+    - Word
+    - 精确裁剪
+    - 摄像头 / 扫描仪
+  updated: '2026-10-09'
+  tutorial: https://www.dynamsoft.com/codepool/web-based-document-converter-scanner-pdf-word.html
+  related_posts:
+    - /merge-images-into-pdf-with-javascript/
+    - /scan-to-pdf-camera-react/
+    - /how-to-embed-pdf-in-html/
+    - /efficient-bulk-document-scanning-web-app/
+
+# 文件查看器排在文档工具的第二个位置：它不产出任何东西，只负责在转换、标注之前
+# 先把「这个文件到底是什么」说清楚——类型、尺寸、EXIF、页数、哈希。
+- slug: file-viewer
+  title: 在线文件查看器
+  title_en: Online File Viewer
+  category: document-tools
+  url: https://www.dynamsoft.com/codepool/demos/file-viewer/
+  image: /assets/demos/file-viewer.jpg
+  description: >-
+    打开一个文件，先看清它究竟是什么：文件大小、真实类型、图像尺寸与 DPI、EXIF 与 GPS、页数，
+    以及完全在本地算出的 SHA-256；再逐页读内容——图片、多页 TIFF、PDF、Word、Excel、PowerPoint、
+    CSV、纯文本、音视频，以及 Android 相机导出的 YUV 原始帧。在预览区右键框选任意区域，
+    可以直接用 Dynamsoft Barcode Reader 扫描该区域的条码，并复制或下载标注后的结果。
+    认不出的格式只报容器类型，不画假预览。
+  capabilities:
+    - 文件元数据
+    - EXIF / GPS
+    - 原始 YUV 帧
+    - 右键扫描条码
+  updated: '2026-10-22'
+  related_posts:
+    - /file-viewer/
+    - /handle-image-orientation-exif/
+    - /pan-zoom-image-javascript-viewer/
+    - /convert-pdf-to-images-in-HTML5/
+
+- slug: web-twain-scanner
+  title: 在线 Web TWAIN 文档扫描器
+  title_en: Online Web TWAIN Document Scanner
+  category: document-tools
+  url: https://www.dynamsoft.com/codepool/demos/web-twain-scanner/
+  image: /assets/demos/web-twain-scanner.jpg
+  description: >-
+    通过 Dynamic Web TWAIN 本地服务，从 TWAIN、WIA、ICA 或 SANE 设备扫描文档：设置分辨率、
+    色彩与双面模式，预览页面并导出 PDF、TIFF 或 PNG，文件不经过任何服务器。需要桌面浏览器，
+    并按页面提示安装本地服务。
+  capabilities:
+    - TWAIN / WIA / ICA / SANE
+    - 双面扫描
+    - PDF / TIFF / PNG
+  updated: '2026-10-08'
+  tutorial: https://www.dynamsoft.com/codepool/sane-scanner-access-javascript-linux.html
+  related_posts:
+    - /TWAIN-practice-utilize-scanner-in-web-application/
+    - /windows-sane-scanner-access-via-wsl/
+    - /Difference-between-TWAIN-and-WIA/
+    - /scan-documents-from-command-line/
+    - /uos-kylin-web-document-scan/
+
+- slug: barcode-parameter-tuner
+  title: 在线条码识别参数调优器
+  title_en: Online Barcode Reader Parameter Tuner
+  category: developer-tools
+  url: https://www.dynamsoft.com/codepool/demos/barcode-parameter-tuner/
+  image: /assets/demos/barcode-parameter-tuner.jpg
+  description: >-
+    读回 SDK 自己的扫描模板，逐项编辑条码管线里的每个参数——定位、去模糊、二值化、抗形变、
+    灰度增强、格式列表、ROI——并按管线顺序渲染每一级的中间结果：二值图、轮廓、候选区域与
+    已定位条码，用来回答「这个码为什么被漏掉」。内置 10 张真实难拍条码照片，每张都按数据集
+    标注打分，参数改得对不对，以漏掉的码有没有被找回为准。
+  capabilities:
+    - 条码
+    - 参数调优
+    - 中间结果
+    - 基准评分
+    - 测试图
+  updated: '2026-09-20'
+  related_posts:
+    - /barcode-parameter-tuner/
+    - /qr-code-reading-benchmark-and-comparison/
+    - /Dynamsoft-Fast-Barcode-Scanning/
+    - /javascript-barcode-scanner-online/
+
+# 调优器告诉你「参数改哪一项」，对比器回答的是上一层的疑问：
+# 同一个码，经典形状规则和神经网络各自会把它定位到哪里。
+- slug: barcode-localization-comparator
+  title: 在线条码定位方式对比器
+  title_en: Online Barcode Localization Comparator
+  category: developer-tools
+  url: https://www.dynamsoft.com/codepool/demos/barcode-localization-comparator/
+  image: /assets/demos/barcode-localization-comparator.jpg
+  description: >-
+    同一张图片，两种定位策略并排看：左边是经典形状检测（连通块、直线、统计特征、直接扫描），
+    右边是神经网络，两块面板各自给出它提出的候选四边形、角度与置信度——只跑定位、不解码，
+    所以看到的是定位阶段真正的输出，同一区域被多轮二值化重复提出的也会合并计数。随后把每个
+    定位到的区域单独裁出来再解码，两边的差异就只可能来自区域本身，而不是读取器。第三组跑的
+    是生产环境实际使用的优先级列表：先试便宜的规则，读不出来再交给模型，于是能直接看到规则
+    已经读到的画面上，模型一分钱不花。两个模板都可以查看并导出为 JSON。
+  capabilities:
+    - 定位模式对比
+    - 四边形叠加
+    - 逐区域解码
+    - 优先级列表
+    - 模板导出
+  updated: '2026-11-02'
+  related_posts:
+    - /barcode-localization-comparator/
+    - /barcode-parameter-tuner/
+    - /barcode-scanability-analyzer/
+    - /Dynamsoft-Fast-Barcode-Scanning/
+
+- slug: barcode-scanability-analyzer
+  title: 在线条码可扫性分析器
+  title_en: Online Barcode Scanability Analyzer
+  category: developer-tools
+  url: https://www.dynamsoft.com/codepool/demos/barcode-scanability-analyzer/
+  image: /assets/demos/barcode-scanability-analyzer.jpg
+  description: >-
+    排查「这个条码为什么扫不出来」：上传或拍摄图片后框选区域，即使解码失败也能检查对比度、
+    边缘发虚、光照与留白等质量问题；可对选中区域重试识别，或带着线索跳转到条码参数调优器
+    继续分析。纯浏览器内的软件预检工具，不是 ISO 认证等级的条码检测仪。
+  capabilities:
+    - 条码诊断
+    - 图像质量
+    - 与参数调优器联动
+  updated: '2026-10-08'
+  related_posts:
+    - /barcode-scanability-analyzer/
+    - /qr-code-reading-benchmark-and-comparison/
+    - /quality-evaluation-of-scanned-document-images/
+    - /adaptive-thresholding-javascript/
+
+- slug: barcode-structure
+  title: 在线条码结构图解
+  title_en: Online Barcode Structure Diagram
+  category: developer-tools
+  url: https://www.dynamsoft.com/codepool/demos/barcode-structure/
+  image: /assets/demos/barcode-structure.jpg
+  description: >-
+    交互式条码结构教学图：悬停 EAN-13、Code 128、Code 39、ITF-14 或 QR Code 符号的任意区域
+    ——静区、保护条、起始符、数据字符、校验位、终止符、定位图形、校正图形、格式信息、纠错
+    码字——即可看到它占多少模块、起什么作用，并附每字符的点阵图案、校验位算式与 QR 分块
+    布局；输入任意内容还能实时看到它变成模块序列。
+  capabilities:
+    - 条码
+    - 结构图解
+    - 交互式
+    - EAN-13
+    - QR Code
+    - 教学
+  updated: '2026-10-04'
+  related_posts:
+    - /barcode-structure-diagram/
+    - /javascript-barcode-qrcode-generator/
+    - /scan-ean-upc-and-its-add-on-javascript/
+    - /online-qr-code-generator/
+
+# 与「条码结构图解」同属「把符号内部摊开看」的一类，所以排在一起：
+# 结构图解回答「哪一位管什么」，这一条回答「纠错码字到底能扛多少损伤」。
+- slug: qr-error-correction-visualizer
+  title: 在线 QR 纠错能力可视化工具
+  title_en: Online QR Error Correction Visualizer
+  category: developer-tools
+  url: https://www.dynamsoft.com/codepool/demos/qr-error-correction-visualizer/
+  image: /assets/demos/qr-error-correction-visualizer.jpg
+  description: >-
+    按 L / M / Q / H 纠错级别生成 QR Code，看清 Reed-Solomon 校验码字究竟买到了什么：
+    逐模块涂改、盖住定位与时序图形，或模拟噪点、模糊、低对比度、遮挡、裁切、阴影与倾斜。
+    实时仪表按分块统计损坏与可修复的码字数，同时用 Dynamsoft Barcode Reader 解码受损图像；
+    从 0 到 25% 的固定种子扫描标出每个级别停止恢复的位置，每一步都留存被解码图像的 PNG。
+    反推也成立：丢进一张不是它生成的二维码图片，页面会定位网格、读出格式信息，
+    报告 Reed-Solomon 实际修复了多少码字，并在仍可解码时把损伤折算成同一尺度的百分比。
+    超出常规纠错预算时，只要页面还留着生成它的原件，就用擦除解码补回来；上传的码在仍可解码时，
+    页面会把纠正后的码字写回原符号（同版本、同级别、同掩码，而不是重新编码），重建出的二维码
+    可以下载为 PNG 或 SVG。默认参数读不出来时，读取器会再用条码补全与抗形变试一次，
+    仍然失败就换二值化补洞、旋转 45 度的预处理副本——被撕掉定位图形的码就是这么读出来的。
+    全部在浏览器内完成。
+  capabilities:
+    - QR Code
+    - 纠错
+    - Reed-Solomon
+    - 结构视图
+    - 解码测试
+    - 损伤分析
+    - 受损 QR 修复
+  updated: '2026-11-03'
+  related_posts:
+    - /barcode-structure-diagram/
+    - /qr-code-reading-benchmark-and-comparison/
+    - /online-qr-code-generator/
+    - /javascript-barcode-qrcode-generator/
+    - /pdf417-error-correction-visualizer/
+
+# 与上面的 QR 纠错可视化配对：QR 那一条回答「百分比」，PDF417 的级别是绝对码字数
+# （0 级 2 个、8 级 512 个），所以同样一个级别在长短符号上含义完全不同，值得单独讲一遍。
+- slug: pdf417-error-correction-visualizer
+  title: 在线 PDF417 纠错与损伤可视化工具
+  title_en: Online PDF417 Error Correction & Damage Visualizer
+  category: developer-tools
+  url: https://www.dynamsoft.com/codepool/demos/pdf417-error-correction-visualizer/
+  image: /assets/demos/pdf417-error-correction-visualizer.jpg
+  description: >-
+    生成 0 到 8 级纠错的 PDF417 堆叠符号，看清 Reed-Solomon 校验码字换来了什么：0 级只有 2 个
+    校验码字，8 级有 512 个——这是绝对数量而非百分比，同一个级别在短符号上占四分之一，在长符号上
+    只占几个百分点，符号下方的柱状图按当前载荷把九个级别摊开对比。用笔刷擦掉码字、刮掉一整行或
+    一整列、盖住行指示符、打断起止符，或叠加噪点、模糊、低对比度、低分辨率、遮挡、裁切、阴影与
+    倾斜；仪表按 ⌊k/2⌋ 个未知错误与 k 个擦除两个上界同时统计损坏码字，Dynamsoft Barcode Reader
+    解码受损图像并回报它读出的行数、列数、纠错级别与码字数，等于用解码器反向校验编码器。
+    还可以跑一次固定种子的码字扫描，逐步记录成败边界，每一步都留下被解码渲染图的 PNG。
+  capabilities:
+    - PDF417
+    - 纠错
+    - Reed-Solomon
+    - 结构视图
+    - 解码测试
+    - 损伤分析
+  updated: '2026-10-21'
+  related_posts:
+    - /pdf417-error-correction-visualizer/
+    - /generate-and-decode-vector-pdf-barcode/
+    - /driver-license-pdf417-aamva-scanner/
+    - /barcode-structure-diagram/
+
+- slug: image-lab
+  title: 在线图像实验室：旋转、EXIF 方向与文件大小
+  title_en: Free Online Image Lab — Rotate, EXIF Orientation & File Size
+  category: document-tools
+  url: https://www.dynamsoft.com/codepool/demos/image-lab/
+  image: /assets/demos/image-lab.jpg
+  description: >-
+    三个纯浏览器端的图像基础实验台：旋转图片，对比 CSS 变换（只影响显示）与 Canvas 重绘
+    （改写像素、可下载 PNG）；读取 JPEG 的 EXIF 方向标记，逐一查看 8 个取值，以及忽略 EXIF
+    的解码器会拿到的像素；按 DPI、位深与格式估算扫描页的文件大小，并与浏览器内实际编码出的
+    JPEG、PNG、WebP 对照。不上传文件，不需要 SDK 与许可证。
+  capabilities:
+    - 旋转
+    - EXIF 方向
+    - 估算文件大小
+    - 图像格式
+  updated: '2026-12-21'
+  related_posts:
+    - /how-to-rotate-image-with-javascript/
+    - /handle-image-orientation-exif/
+    - /how-to-resize-image-with-javascript/
+    - /how-to-compress-image-with-javascript/
+
+- slug: pdf-form-filler
+  title: 在线 PDF 表单填写器
+  title_en: Free Online PDF Form Filler
+  category: document-tools
+  url: https://www.dynamsoft.com/codepool/demos/pdf-form-filler/
+  image: /assets/demos/pdf-form-filler.jpg
+  description: >-
+    免费在线填写 PDF 表单，无需注册。可以直接在 PDF 上填写患者登记表、采购订单、报销单或
+    求职申请表，也可以用引导式面板逐项填写；支持手写或键入签名，让计算字段与条件规则自动
+    处理 BMI、合计与条件区块，最后导出可继续编辑或扁平化的 PDF——全程在浏览器内完成。
+  capabilities:
+    - PDF
+    - 表单
+    - 签名
+    - 导出 PDF
+  updated: '2026-12-22'
+  tutorial: https://www.dynamsoft.com/codepool/build-pdf-form-filler-javascript-document-viewer.html
+  related_posts:
+    - /build-pdf-form-filler-javascript-document-viewer/
+
+- slug: tax-stamp-generator
+  title: 在线税票追溯码生成器
+  title_en: Free Online Tax Stamp Barcode Generator
+  category: generator
+  url: https://www.dynamsoft.com/codepool/demos/tax-stamp-generator/
+  image: /assets/demos/tax-stamp-generator.jpg
+  description: >-
+    面向测试的税票与烟草追溯码生成器，无需注册。按六种编码档案构造合成载荷——有文档记载的
+    合成税票格式、GS1 序列化、GS1 Digital Link，以及欧盟 2018/574 的单元级与聚合级唯一标识
+    结构——再渲染成 QR Code、Data Matrix ECC200、DotCode 或 Code 128。支持字段级校验、
+    校验位、随机测试数据、PNG / SVG / TXT / JSON 导出，并给出合规扫描器应返回的字段。
+    不需要 SDK 与许可证；仅用于测试，不能当作真实税票使用。
+  capabilities:
+    - 生成器
+    - 税票
+    - DotCode
+    - 测试数据
+    - 真值
+    - 拍照场景
+  updated: '2026-12-03'
+
+- slug: tax-stamp-scanner
+  title: 在线税票追溯码扫描器
+  title_en: Free Online Tax Stamp Barcode Scanner
+  category: scanner
+  url: https://www.dynamsoft.com/codepool/demos/tax-stamp-scanner/
+  image: /assets/demos/tax-stamp-scanner.jpg
+  description: >-
+    免费在线读取税票与烟草追溯码，无需注册。从摄像头或图片识别 DotCode、Data Matrix ECC200、
+    QR Code、Code 128 及其 GS1 形式，再解析 GS1 应用标识符、GS1 Digital Link URI、
+    欧盟 2018/574 唯一标识结构，以及两种公开文档记载的 ID 签发方版式。解码、语法校验与
+    税务真伪分别给出状态：真伪始终显示「未验证」，因为条码内容本身无法证明；未知或有歧义的
+    载荷会原样保留，而不是猜一个结果。
+  capabilities:
+    - 税票
+    - DotCode
+    - Data Matrix
+    - 欧盟追溯
+    - GS1 AI
+    - 摄像头
+  updated: '2026-12-03'
+
+- slug: vcard-qr-code
+  title: 在线 vCard 名片二维码生成与扫描
+  title_en: Free Online vCard QR Code Generator & Scanner
+  category: generator
+  url: https://www.dynamsoft.com/codepool/demos/vcard-qr-code/
+  image: /assets/demos/vcard-qr-code.jpg
+  description: >-
+    填写联系人名片，实时编码成 vCard 二维码并随输入重绘；再用摄像头、上传图片或内置的示例
+    名片把同一个码读回来，解析出的联系人可导出为 .vcf 文件，保存、分享或导入 CRM。
+  capabilities:
+    - vCard
+    - 二维码
+    - 联系人导出
+    - 实时摄像头
+    - 图片上传
+  updated: '2026-12-08'
+  tutorial: https://www.dynamsoft.com/codepool/vcard-qrcode-generation-and-scanning-javascript.html
+  related_posts:
+    - /vcard-qrcode-generation-and-scanning-javascript/

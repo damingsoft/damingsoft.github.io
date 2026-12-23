@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ partial "breadcrumb.html" (dict "items" (slice (dict "name" "首页" "url" "/") (dict "name" .Title))) }}
+{{- $pag := .Paginate (partial "listing-posts.html" .) -}}
+<div class="cp-wrap">
+  <header class="page-head">
+    <h1 class="page-title">{{ if gt $pag.PageNumber 1 }}{{ .Title }} — 第 {{ $pag.PageNumber }} 页{{ else }}{{ .Title }}{{ end }}</h1>
+    {{- if eq $pag.PageNumber 1 }}
+    <p class="page-lede">{{ .Params.intro }}也可以直接 <a href="{{ "categories/" | relURL }}">按分类</a> 或 <a href="{{ "tags/" | relURL }}">按标签</a> 浏览。</p>
+    {{- end }}
+  </header>
+
+  <div class="cp-cols">
+    <div class="cp-main">
+      {{ partial "category-chips.html" (dict "active" "") }}
+      <ul class="post-list">
+        {{- range $pag.Pages }}
+        {{ partial "post-card.html" . }}
+        {{- end }}
+      </ul>
+      {{ partial "pagination.html" . }}
+    </div>
+    <aside class="cp-rail">{{ partial "right-panel.html" . }}</aside>
+  </div>
+</div>
+{{ end }}

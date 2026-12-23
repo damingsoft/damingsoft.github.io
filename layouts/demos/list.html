@@ -1,0 +1,76 @@
+{{ define "main" }}
+{{ partial "breadcrumb.html" (dict "items" (slice (dict "name" "首页" "url" "/") (dict "name" .Title))) }}
+<div class="cp-wrap">
+  <header class="page-head tools-head">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-lede">{{ .Params.lede }}</p>
+  </header>
+
+  <div class="tools-toolbar">
+    <div class="tools-search">
+      <label class="sr-only" for="tools-q">搜索工具</label>
+      <input id="tools-q" type="search" placeholder="搜索工具名、能力或场景，例如：MRZ、PDF 表单、纠错…" autocomplete="off">
+      <span class="tools-search-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20.5 20.5L16.6 16.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+    </div>
+    <nav class="filter-chips tools-chips" aria-label="按分类筛选工具">
+      <button type="button" class="chip is-active" data-cat="all">全部</button>
+      {{- range hugo.Data.demo_categories }}
+      {{- $catDemos := where hugo.Data.demos "category" .key }}
+      {{- if gt (len $catDemos) 0 }}
+      <button type="button" class="chip" data-cat="{{ .key }}">{{ .label }}</button>
+      {{- end }}
+      {{- end }}
+    </nav>
+  </div>
+  <p class="tools-status" id="tools-status" aria-live="polite"></p>
+
+  {{- range hugo.Data.demo_categories }}
+  {{- $cat := . }}
+  {{- $catDemos := where hugo.Data.demos "category" $cat.key }}
+  {{- if gt (len $catDemos) 0 }}
+  <section class="demo-section" id="{{ $cat.key }}" data-section="{{ $cat.key }}">
+    <h2 class="demo-section-title">{{ $cat.label }}</h2>
+    <p class="demo-section-intro">{{ $cat.intro }}</p>
+    <div class="demo-grid">
+      {{- range $catDemos }}
+      {{ partial "demo-card.html" (dict "demo" .) }}
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+  {{- end }}
+
+  <p class="tools-empty" id="tools-empty" hidden>没有匹配的工具，换个关键词，或者点「全部」再试一次。</p>
+
+  <section class="tools-notes" aria-labelledby="tools-notes-title">
+    <h2 id="tools-notes-title">使用说明</h2>
+    <ul>
+      <li><strong>运行环境：</strong>需要支持 WebAssembly 的现代浏览器，Chrome、Edge、Safari、Firefox 均可。</li>
+      <li><strong>摄像头权限：</strong>涉及实时拍摄的工具必须通过 HTTPS 打开，并在弹窗中允许使用摄像头。</li>
+      <li><strong>实体扫描仪：</strong>Web TWAIN 文档扫描器、文档转换器的扫描仪采集，以及 Angular / Blazor 综合扫描示例里的 TWAIN 部分，都需要桌面浏览器，并按页面提示安装 Dynamic Web TWAIN 本地服务；其余工具无需安装。</li>
+      <li><strong>数据流向：</strong>识别与解码全部在本地完成，图片、视频帧和 PDF 不会被上传到任何服务器。</li>
+      <li><strong>配套教程：</strong>部分工具对应本站的中文教程（卡片上的「配套中文教程」）与 Codepool 上的英文原版教程；较新的工具暂无中文教程，可先直接试用。</li>
+      <li><strong>访问速度：</strong>工具托管在 Dynamsoft 的海外服务器，中国大陆访问可能偏慢，可以稍后重试。</li>
+    </ul>
+  </section>
+
+  {{- with .Params.faq }}
+  <section class="post-faq" aria-labelledby="demos-faq-title">
+    <h2 id="demos-faq-title" class="post-faq-title">常见问题</h2>
+    {{- range . }}
+    <div class="faq-item">
+      <h3>{{ .q }}</h3>
+      <p>{{ .a }}</p>
+    </div>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  <p class="demo-contact">
+    需要把上面这些能力集成到自己的应用里，或者需要离线私有化部署？
+    发邮件到 <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> 说明场景，我们可以一起看方案。
+  </p>
+</div>
+{{ end }}

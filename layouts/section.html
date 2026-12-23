@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{ partial "breadcrumb.html" (dict "items" (slice (dict "name" "首页" "url" "/") (dict "name" .Title))) }}
+{{- $pag := .Paginator -}}
+<div class="cp-wrap">
+  <header class="page-head">
+    <h1 class="page-title">{{ .Title }}</h1>
+  </header>
+  <div class="cp-cols">
+    <div class="cp-main">
+      <ul class="post-list">
+        {{- range $pag.Pages }}
+        {{ partial "post-card.html" . }}
+        {{- end }}
+      </ul>
+      {{ partial "pagination.html" . }}
+    </div>
+    <aside class="cp-rail">{{ partial "right-panel.html" . }}</aside>
+  </div>
+</div>
+{{ end }}

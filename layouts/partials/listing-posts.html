@@ -1,0 +1,2 @@
+{{- /* 「全部教程」分页流的文章集合：所有 posts 段文章按日期倒序。返回值供 .Paginate 使用 */ -}}
+{{- return (where site.RegularPages "Section" "posts").ByDate.Reverse -}}

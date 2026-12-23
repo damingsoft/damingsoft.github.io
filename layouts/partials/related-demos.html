@@ -1,0 +1,32 @@
+{{- /*
+  文章底部的「相关在线演示」入口。
+  对应关系写在 data/demos.yml 每个工具的 related_posts 列表里：一篇文章和哪个工具相关，
+  在注册表里一眼看全，改一处同步到所有页面。先扫一遍再决定要不要渲染整个 <section>，
+  避免出现一个空标题。
+*/ -}}
+{{- $url := .RelPermalink -}}
+{{- $related := slice -}}
+{{- range hugo.Data.demos -}}
+  {{- if in (.related_posts | default slice) $url -}}
+    {{- $related = $related | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (len $related) 0 -}}
+<section class="related-demos" aria-label="相关在线演示">
+  <h2 class="related-demos-title">在线试用本文用到的能力</h2>
+  <p class="related-demos-intro">下面这些工具全部在浏览器本地运行，无需安装、无需注册，打开即可验证效果。</p>
+  <ul class="related-demos-list">
+    {{- range $related }}
+    <li>
+      <a class="related-demo" href="{{ .url }}" target="_blank" rel="noopener">
+        <span class="related-demo-title">{{ .title }}</span>
+        <span class="related-demo-desc">{{ .description | replaceRE `\s+` " " | truncate 70 }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+  <p class="related-demos-more">
+    <a href="{{ "demos/" | relURL }}">查看全部在线演示工具 →</a>
+  </p>
+</section>
+{{- end -}}

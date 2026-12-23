@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{ partial "breadcrumb.html" (dict "items" (slice (dict "name" "首页" "url" "/") (dict "name" .Title))) }}
+<div class="cp-wrap">
+  <div class="search-page">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <form class="search-form" action="{{ "search/" | relURL }}" method="get" role="search">
+      <label class="sr-only" for="search-q">搜索关键词</label>
+      <input id="search-q" type="search" name="q" placeholder="输入关键词，例如：Tauri、MRZ、PDF 表单、GS1…" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+    <p class="search-hint" id="search-hint">输入关键词后按回车。可以搜文章标题、摘要、标签，也可以试试工具名，比如「条码扫描器」。</p>
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+    <noscript>
+      <p class="search-hint">站内搜索需要 JavaScript。可以通过 <a href="{{ "all-articles/" | relURL }}">全部教程</a>、<a href="{{ "categories/" | relURL }}">分类</a> 或 <a href="{{ "demos/" | relURL }}">在线演示工具</a> 浏览。</p>
+    </noscript>
+  </div>
+</div>
+{{ end }}

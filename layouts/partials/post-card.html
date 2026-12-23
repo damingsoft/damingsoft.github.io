@@ -1,0 +1,30 @@
+{{- /* 文章卡片（首页最新教程、全部教程、分类/标签词条页共用）。上下文是一篇文章 */ -}}
+{{- $img := .Params.image | default site.Params.ogDefault -}}
+{{- if not (strings.HasPrefix $img "http") }}{{ $img = $img | relURL }}{{ end -}}
+{{- $desc := .Description | default (.Summary | plainify) -}}
+{{- $desc = $desc | plainify | strings.TrimSpace | replaceRE `\s+` " " | truncate 96 -}}
+<li class="post-card-item">
+  <article class="post-card">
+    <a class="post-card-cover" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ $img }}" alt="" width="440" height="248" loading="lazy" decoding="async">
+    </a>
+    <div class="post-card-body">
+      <h2 class="post-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <div class="post-card-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006年1月2日" }}</time>
+        {{- range first 1 (.GetTerms "category") }}
+        <span class="sep" aria-hidden="true">·</span>
+        <a class="post-card-cat" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+        {{- end }}
+      </div>
+      <p class="post-card-desc">{{ $desc }}</p>
+      {{- with .GetTerms "tag" }}
+      <ul class="post-card-tags">
+        {{- range . }}
+        <li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </div>
+  </article>
+</li>

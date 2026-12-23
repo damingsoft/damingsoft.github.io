@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="cp-wrap">
+  <section class="notfound">
+    <p class="notfound-code" aria-hidden="true">404</p>
+    <h1>这个地址下没有内容</h1>
+    <p class="notfound-text">页面可能已经移动或者改名了。可以试试下面的入口：</p>
+    <div class="notfound-actions">
+      <a class="btn-demo" href="{{ "/" | relURL }}">返回首页</a>
+      <a class="btn-ghost" href="{{ "demos/" | relURL }}">打开在线演示工具</a>
+      <a class="btn-ghost" href="{{ "categories/" | relURL }}">按分类浏览全部文章</a>
+      <a class="btn-ghost" href="{{ "all-articles/" | relURL }}">查看全部教程</a>
+    </div>
+  </section>
+</div>
+{{ end }}

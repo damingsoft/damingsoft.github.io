@@ -1,0 +1,15 @@
+{{- /* BreadcrumbList。入参：dict "items"（与可见面包屑同源）。最后一项没有 url 就不输出 item。 */ -}}
+{{- $base := site.Home.Permalink -}}
+{{- $list := slice -}}
+{{- range $i, $it := .items -}}
+  {{- $node := dict "@type" "ListItem" "position" (add $i 1) "name" $it.name -}}
+  {{- if $it.url -}}
+    {{- $u := $it.url -}}
+    {{- if not (strings.HasPrefix $u "http") -}}
+      {{- $u = strings.TrimPrefix "/" $u | printf "%s%s" $base -}}
+    {{- end -}}
+    {{- $node = merge $node (dict "item" $u) -}}
+  {{- end -}}
+  {{- $list = $list | append $node -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $list | jsonify | safeJS }}</script>

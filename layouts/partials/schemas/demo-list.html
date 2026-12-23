@@ -1,0 +1,30 @@
+{{- /* /demos/ 的工具清单：每个工具声明成 WebApplication（isAccessibleForFree），
+       对搜索引擎与 AI 引擎明确「这些页面是能直接用的工具」，而不只是一串网址。 */ -}}
+{{- $home := site.Home.Permalink -}}
+{{- $orgID := printf "%s#organization" $home -}}
+{{- $items := slice -}}
+{{- range $i, $d := hugo.Data.demos -}}
+  {{- $app := dict
+    "@type" "WebApplication"
+    "name" $d.title
+    "alternateName" ($d.title_en | default $d.title)
+    "url" $d.url
+    "description" ($d.description | replaceRE `\s+` " ")
+    "applicationCategory" "DeveloperApplication"
+    "operatingSystem" "Web browser"
+    "browserRequirements" "需要支持 WebAssembly 与 JavaScript 的现代浏览器"
+    "inLanguage" (slice "zh-CN" "en")
+    "isAccessibleForFree" true
+    "publisher" (dict "@id" $orgID)
+  -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "item" $app) -}}
+{{- end -}}
+{{- $list := dict
+  "@context" "https://schema.org"
+  "@type" "ItemList"
+  "name" .Title
+  "description" (.Description | plainify | strings.TrimSpace | replaceRE `\s+` " ")
+  "numberOfItems" (len hugo.Data.demos)
+  "itemListElement" $items
+-}}
+<script type="application/ld+json">{{ $list | jsonify | safeJS }}</script>

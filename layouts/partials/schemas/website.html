@@ -1,0 +1,28 @@
+{{- /* 首页实体：Organization（谁在写）+ WebSite（站点本身，带站内搜索 SearchAction）。
+       SearchAction 指向 /search/?q={search_term_string}，搜索页确实实现 ?q= 参数。 */ -}}
+{{- $home := site.Home.Permalink -}}
+{{- $orgID := printf "%s#organization" $home -}}
+{{- $org := dict
+  "@type" "Organization"
+  "@id" $orgID
+  "name" "大名维森软件"
+  "alternateName" "Damingsoft"
+  "url" "https://www.damingsoft.com/"
+  "logo" (dict "@type" "ImageObject" "url" (absURL site.Params.logo))
+  "email" site.Params.email
+  "sameAs" (slice "https://github.com/damingsoft")
+-}}
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" (printf "%s#website" $home)
+  "url" $home
+  "name" site.Title
+  "description" (site.Params.description | plainify)
+  "inLanguage" "zh-CN"
+  "publisher" (dict "@id" $orgID)
+  "potentialAction" (dict
+    "@type" "SearchAction"
+    "target" (dict "@type" "EntryPoint" "urlTemplate" (printf "%ssearch/?q={search_term_string}" $home))
+    "query-input" "required name=search_term_string")
+-}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $org $website) | jsonify | safeJS }}</script>

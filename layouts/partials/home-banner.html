@@ -1,0 +1,90 @@
+{{- /*
+  首页深色 hero + 场景标签页（对齐 codepool 的 banner.html）。
+  五幕场景来自 data/home_scenes.yml；每个 panel 都完整渲染进 HTML，
+  没有 JavaScript 时全部可见，JS 只负责把非当前 panel 收起来并接管标签切换。
+  每个 tab 最多 8 张卡片；该分类下工具比 8 个多时才显示「查看全部」。
+*/ -}}
+{{- $scenes := hugo.Data.home_scenes -}}
+<section class="cp-hero" aria-labelledby="hero-title">
+  <div class="cp-wrap">
+    <h1 id="hero-title">{{ site.Params.heroTitle }}</h1>
+    <p class="cp-hero-lede">{{ site.Params.heroLede }}</p>
+
+    <div class="home-scenes" data-home-scenes>
+      <div class="scenes-head">
+        <p class="scenes-title">免费在线演示</p>
+        <a class="scenes-all" href="{{ "demos/" | relURL }}">全部工具 →</a>
+      </div>
+
+      <div class="scene-tabs" role="tablist" aria-label="工具场景">
+        {{- range $i, $s := $scenes }}
+        <button type="button" class="scene-tab{{ if eq $i 0 }} is-active{{ end }}"
+                id="scene-tab-{{ $s.key }}" role="tab" aria-controls="scene-{{ $s.key }}"
+                aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"
+                tabindex="{{ if eq $i 0 }}0{{ else }}-1{{ end }}">{{ $s.label }}</button>
+        {{- end }}
+      </div>
+
+      {{- range $i, $s := $scenes }}
+      {{- $catDemos := where hugo.Data.demos "category" $s.category -}}
+      {{- $shown := len $s.tools -}}
+      {{- if gt $shown 8 }}{{ $shown = 8 }}{{ end -}}
+      <div class="scene-panel{{ if eq $i 0 }} is-active{{ end }}" id="scene-{{ $s.key }}" role="tabpanel" aria-labelledby="scene-tab-{{ $s.key }}">
+        <p class="scene-blurb">
+          <span>{{ $s.blurb }}</span>
+          {{- if gt (len $catDemos) $shown }}
+          <a class="scene-more" href="{{ printf "demos/#%s" $s.category | relURL }}">{{ $s.more_label }} →</a>
+          {{- end }}
+        </p>
+        <div class="scene-grid">
+          {{- range first 8 $s.tools }}
+          {{- $slug := .slug -}}
+          {{- $line := .line -}}
+          {{- range first 1 (where hugo.Data.demos "slug" $slug) }}
+          <a class="scene-card" href="{{ .url }}" target="_blank" rel="noopener">
+            <span class="scene-card-title">{{ .title }}</span>
+            <span class="scene-card-line">{{ $line }}</span>
+          </a>
+          {{- end }}
+          {{- end }}
+        </div>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    var root = document.querySelector('[data-home-scenes]');
+    if (!root) return;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('.scene-tab'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('.scene-panel'));
+    if (!tabs.length || tabs.length !== panels.length) return;
+
+    function activate(index, focus) {
+      tabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.classList.toggle('is-active', on);
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].classList.toggle('is-active', on);
+      });
+      if (focus) tabs[index].focus();
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { activate(i, false); });
+      tab.addEventListener('keydown', function (event) {
+        var next = null;
+        if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        if (next !== null) { event.preventDefault(); activate(next, true); }
+      });
+    });
+
+    root.classList.add('is-enhanced');
+    activate(0, false);
+  })();
+</script>

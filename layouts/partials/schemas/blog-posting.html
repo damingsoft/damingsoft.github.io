@@ -1,0 +1,28 @@
+{{- /* 文章页 BlogPosting。作者/发布者是大名维森软件（Organization），与站点实体共用 @id。 */ -}}
+{{- $home := site.Home.Permalink -}}
+{{- $orgID := printf "%s#organization" $home -}}
+{{- $img := .Params.image | default site.Params.ogDefault -}}
+{{- if not (strings.HasPrefix $img "http") }}{{ $img = $img | absURL }}{{ end -}}
+{{- $desc := .Description | default (.Summary | plainify) | plainify | strings.TrimSpace | replaceRE `\s+` " " | truncate 300 -}}
+{{- $org := dict "@type" "Organization" "@id" $orgID "name" "大名维森软件" "url" "https://www.damingsoft.com/" -}}
+{{- $publisher := dict "@type" "Organization" "@id" $orgID "name" "大名维森软件" "url" "https://www.damingsoft.com/" "logo" (dict "@type" "ImageObject" "url" (absURL site.Params.logo)) -}}
+{{- $article := dict
+  "@type" "BlogPosting"
+  "@id" (printf "%s#blogposting" .Permalink)
+  "headline" .Title
+  "description" $desc
+  "image" (slice (dict "@type" "ImageObject" "url" $img))
+  "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+  "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  "inLanguage" "zh-CN"
+  "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+  "author" $org
+  "publisher" $publisher
+-}}
+{{- with .GetTerms "category" -}}
+  {{- $article = merge $article (dict "articleSection" (index . 0).LinkTitle) -}}
+{{- end -}}
+{{- $tags := slice -}}
+{{- range .GetTerms "tag" }}{{ $tags = $tags | append .LinkTitle }}{{ end -}}
+{{- with $tags }}{{ $article = merge $article (dict "keywords" (delimit . ", ")) }}{{ end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $article) | jsonify | safeJS }}</script>

@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{ partial "breadcrumb.html" (dict "items" (slice (dict "name" "首页" "url" "/") (dict "name" .Title))) }}
+<div class="cp-wrap">
+  <header class="page-head">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-lede">{{ .Description }}</p>
+  </header>
+
+  <div class="cp-cols">
+    <div class="cp-main">
+      <div class="term-index">
+        {{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+        {{- range partial "sorted-categories.html" . }}
+        <section class="term-block" id="{{ .name }}">
+          <div class="term-block-head">
+            <h2><a href="{{ .url }}">{{ .name }}</a></h2>
+            <span class="term-count">{{ .count }} 篇</span>
+            <a class="term-more" href="{{ .url }}">进入该分类 →</a>
+          </div>
+          <ul class="term-posts">
+            {{- range where $posts "Params.category" .name }}
+            <li>
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            </li>
+            {{- end }}
+          </ul>
+        </section>
+        {{- end }}
+      </div>
+    </div>
+    <aside class="cp-rail">{{ partial "right-panel.html" . }}</aside>
+  </div>
+</div>
+{{ end }}

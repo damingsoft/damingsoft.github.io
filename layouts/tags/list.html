@@ -1,0 +1,43 @@
+{{ define "main" }}
+{{ partial "breadcrumb.html" (dict "items" (slice (dict "name" "首页" "url" "/") (dict "name" .Title))) }}
+{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+{{- $terms := slice -}}
+{{- range $name, $weights := site.Taxonomies.tag -}}
+  {{- $url := "" -}}
+  {{- with site.GetPage (printf "/tag/%s" $name) }}{{ $url = .RelPermalink }}{{ end -}}
+  {{- if not $url }}{{ $url = printf "tag/%s/" ($name | urlize) | relURL }}{{ end -}}
+  {{- $terms = $terms | append (dict "name" $name "count" (len $weights) "url" $url) -}}
+{{- end -}}
+{{- $terms = sort $terms "count" "desc" -}}
+<div class="cp-wrap">
+  <header class="page-head">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-lede">{{ .Description }}共 {{ len $terms }} 个标签。</p>
+  </header>
+
+  <div class="cp-cols">
+    <div class="cp-main">
+      <div class="term-index">
+        {{- range $terms }}
+        <section class="term-block term-block-tag" id="{{ .name }}">
+          <div class="term-block-head">
+            <h2><a href="{{ .url }}">#{{ .name }}</a></h2>
+            <span class="term-count">{{ .count }} 篇</span>
+            <a class="term-more" href="{{ .url }}">进入该标签 →</a>
+          </div>
+          <ul class="term-posts">
+            {{- range where $posts "Params.tag" .name }}
+            <li>
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            </li>
+            {{- end }}
+          </ul>
+        </section>
+        {{- end }}
+      </div>
+    </div>
+    <aside class="cp-rail">{{ partial "right-panel.html" . }}</aside>
+  </div>
+</div>
+{{ end }}

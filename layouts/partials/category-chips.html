@@ -1,0 +1,8 @@
+{{- /* 分类筛选条（全部教程页与分类词条页共用）。入参：dict "active" <当前分类名或空> */ -}}
+{{- $active := .active | default "" -}}
+<nav class="filter-chips" aria-label="按分类筛选">
+  <a class="chip{{ if not $active }} is-active{{ end }}" href="{{ "all-articles/" | relURL }}">全部</a>
+  {{- range partial "sorted-categories.html" . }}
+  <a class="chip{{ if eq .name $active }} is-active{{ end }}" href="{{ .url }}">{{ .name }}<span class="chip-count">{{ .count }}</span></a>
+  {{- end }}
+</nav>

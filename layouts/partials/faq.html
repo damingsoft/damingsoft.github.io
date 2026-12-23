@@ -1,0 +1,13 @@
+{{- /* 可见 FAQ。与 schemas/faq.html 读同一份 front matter.faq，改一处两处同步。
+       Google 的 FAQ 富媒体要求结构化答案与页面可见内容一致，所以每篇有 faq 的文章都在正文后可见地列出来。 */ -}}
+{{- if .Params.faq -}}
+<section class="post-faq" aria-labelledby="post-faq-title">
+  <h2 id="post-faq-title" class="post-faq-title">常见问题</h2>
+  {{- range .Params.faq }}
+  <div class="faq-item">
+    <h3>{{ .q }}</h3>
+    <p>{{ .a }}</p>
+  </div>
+  {{- end }}
+</section>
+{{- end -}}

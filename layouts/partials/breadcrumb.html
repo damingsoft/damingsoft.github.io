@@ -1,0 +1,15 @@
+{{- /* 可见面包屑。入参：dict "items" (slice of dict "name" "url"?)；最后一项不带 url 即当前页 */ -}}
+{{- $items := .items -}}
+<nav class="cp-crumbs" aria-label="面包屑导航">
+  <ol>
+  {{- range $i, $it := $items }}
+    <li>
+    {{- if and $it.url (lt (add $i 1) (len $items)) -}}
+      <a href="{{ $it.url }}">{{ $it.name }}</a>
+    {{- else -}}
+      <span aria-current="page">{{ $it.name }}</span>
+    {{- end -}}
+    </li>
+  {{- end }}
+  </ol>
+</nav>

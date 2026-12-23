@@ -1,0 +1,34 @@
+{{- /*
+  /index.json —— 站内搜索索引（由 /search/ 页面按需加载）。
+  posts：标题、链接、日期、分类、标签、摘要与正文前 400 字纯文本；
+  demos：工具名、链接、分类、能力标签与说明，搜索页也会返回匹配的工具。
+*/ -}}
+{{- $posts := slice -}}
+{{- range (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+  {{- $cat := "" -}}
+  {{- with .GetTerms "category" }}{{ $cat = (index . 0).LinkTitle }}{{ end -}}
+  {{- $tags := slice -}}
+  {{- range .GetTerms "tag" }}{{ $tags = $tags | append .LinkTitle }}{{ end -}}
+  {{- $plain := .Content | replaceRE `(?s)<pre.*?</pre>` " " | plainify | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- $posts = $posts | append (dict
+      "title" .Title
+      "url" .RelPermalink
+      "date" (.Date.Format "2006-01-02")
+      "category" $cat
+      "tags" $tags
+      "image" (.Params.image | default site.Params.ogDefault)
+      "description" (.Description | default (.Summary | plainify) | plainify | strings.TrimSpace | replaceRE `\s+` " " | truncate 160)
+      "text" ($plain | truncate 400)
+  ) -}}
+{{- end -}}
+{{- $demos := slice -}}
+{{- range hugo.Data.demos -}}
+  {{- $demos = $demos | append (dict
+      "title" .title
+      "url" .url
+      "category" .category
+      "capabilities" (.capabilities | default slice)
+      "description" (.description | replaceRE `\s+` " ")
+  ) -}}
+{{- end -}}
+{{- dict "posts" $posts "demos" $demos | jsonify -}}

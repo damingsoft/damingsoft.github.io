@@ -1,8 +1,19 @@
-*.gem
-.bundle
-.sass-cache
-_site
-Gemfile.lock
+# Hugo 构建产物与缓存
+/public/
+/resources/_gen/
+/resources/_cache/
+.hugo_build.lock
+
+# 系统 / 编辑器 / 本地记忆
+.workbuddy/
 .DS_Store
-vendor
-.jekyll-cache
+Thumbs.db
+.vscode/
+.idea/
+
+# 历史 Jekyll 产物（已迁移到 Hugo，防止旧产物再被提交）
+_site/
+.jekyll-cache/
+*.gem
+.bundle/
+Gemfile.lock

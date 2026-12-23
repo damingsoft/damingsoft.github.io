@@ -1,0 +1,57 @@
+{{ define "main" }}
+{{- $cat := "" -}}
+{{- with .GetTerms "category" }}{{ $cat = index . 0 }}{{ end -}}
+{{- $items := slice (dict "name" "首页" "url" "/") -}}
+{{- with $cat }}{{ $items = $items | append (dict "name" .LinkTitle "url" .RelPermalink) }}{{ end -}}
+{{- $items = $items | append (dict "name" .Title) -}}
+{{ partial "breadcrumb.html" (dict "items" $items) }}
+
+<div class="cp-wrap">
+  <div class="cp-cols">
+    <article class="cp-main post">
+      <h1 class="post-title">{{ .Title }}</h1>
+      <div class="post-meta">
+        <span class="post-meta-item">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006年1月2日" }}</time>
+        </span>
+        {{- with $cat }}
+        <a class="post-meta-cat" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+        {{- end }}
+        {{- range .GetTerms "tag" }}
+        <a class="post-meta-tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
+        {{- end }}
+      </div>
+
+      {{ partial "post-summary.html" . }}
+
+      <div class="post-body">
+        {{ .Content }}
+      </div>
+
+      {{ partial "faq.html" . }}
+      {{ partial "related-demos.html" . }}
+      {{ partial "author-bio.html" . }}
+
+      {{- with .GetTerms "tag" }}
+      <footer class="post-footer">
+        <div class="post-footer-tags">
+          {{- range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+        </div>
+      </footer>
+      {{- end }}
+
+      <nav class="post-nav" aria-label="相邻文章">
+        {{- with .PrevInSection }}
+        <a class="post-nav-item post-nav-prev" href="{{ .RelPermalink }}"><span>上一篇</span><strong>{{ .Title }}</strong></a>
+        {{- else }}<span class="post-nav-item is-empty"></span>{{ end }}
+        {{- with .NextInSection }}
+        <a class="post-nav-item post-nav-next" href="{{ .RelPermalink }}"><span>下一篇</span><strong>{{ .Title }}</strong></a>
+        {{- else }}<span class="post-nav-item is-empty"></span>{{ end }}
+      </nav>
+    </article>
+
+    <aside class="cp-rail">{{ partial "right-panel.html" . }}</aside>
+  </div>
+</div>
+{{ end }}

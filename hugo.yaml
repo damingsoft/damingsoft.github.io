@@ -1,0 +1,123 @@
+# 大名维森软件开发者博客 —— Hugo 站点配置
+#
+# 2026-12 由 Jekyll（plainwhite 改造版）迁移到 Hugo：
+#   - 本地 hugo.exe 直接构建，不再依赖 GitHub Pages 的 safe 模式 Jekyll；
+#   - GitHub Actions 构建并部署到 Pages（见 .github/workflows/hugo.yml）。
+#
+# URL 规则：文章链接由每篇文章 front matter 的 `url` 固定为 /<slug>/，
+# 与 Jekyll 时代的 /:title/ 一一对应，迁移不产生任何死链。
+
+baseURL: "https://devblogs.damingsoft.com/"
+title: "大名维森软件开发者博客"
+locale: "zh-CN"
+hasCJKLanguage: true
+timeZone: "Asia/Shanghai"
+enableRobotsTXT: true
+enableGitInfo: false
+buildDrafts: false
+buildFuture: false
+enableEmoji: false
+enableMissingTranslationPlaceholders: false
+# 保留旧站 /page2/ ... /page13/ 的 301（由 content/redirects 下的页面生成）
+uglyURLs: false
+
+pagination:
+  pagerSize: 10
+  path: "page"
+
+taxonomies:
+  category: category
+  tag: tag
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true   # 正文里有 <video> 等原始 HTML
+    parser:
+      autoHeadingIDType: github
+  highlight:
+    noClasses: false
+    codeFences: true
+    lineNos: false
+    lineNumbersInTable: true
+  tableOfContents:
+    startLevel: 2
+    endLevel: 4
+
+# 首页额外输出：
+#   RSS      -> /feed.xml（中文 RSS）
+#   JSON     -> /index.json（站内搜索索引）
+#   LLMS     -> /llms.txt（给 AI 引擎的站点索引）
+#   LLMSFULL -> /llms-full.txt（全部文章正文，去掉代码块）
+# 每篇文章额外输出 MD -> /<slug>/index.md（`<link rel="alternate" type="text/markdown">`）
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+    - LLMS
+    - LLMSFULL
+  page:
+    - HTML
+    - MD
+
+outputFormats:
+  RSS:
+    baseName: "feed"
+    mediaType: "application/rss+xml"
+  LLMS:
+    mediaType: "text/plain"
+    baseName: "llms"
+    isPlainText: true
+    noUgly: true
+    rel: "alternate"
+  LLMSFULL:
+    mediaType: "text/plain"
+    baseName: "llms-full"
+    isPlainText: true
+    noUgly: true
+    rel: "alternate"
+  MD:
+    mediaType: "text/markdown"
+    baseName: "index"
+    isPlainText: true
+    noUgly: false
+
+mediaTypes:
+  text/markdown:
+    suffixes:
+      - md
+
+params:
+  description: "面向中文开发者的技术博客：文档扫描、图像处理、条码识别、护照与证件 MRZ 解析、Web TWAIN 与 PDF 处理，配套可运行示例代码和在线演示工具。"
+  tagline: "文档扫描与图像处理"
+  email: "support@damingsoft.com"
+  logo: "/assets/brand/logo_daming.png"
+  ogDefault: "/assets/og/og-default.png"
+  # 站点上线时间，用于版权兜底
+  since: 2021
+  # 首页 <title> 与首屏 H1
+  homeTitle: "大名维森软件开发者博客 - 条码识别、文档扫描与 OCR 中文教程"
+  heroTitle: "大名维森软件开发者博客：条码识别、文档扫描与 OCR 中文教程"
+  heroLede: "面向中文开发者的技术博客与免费在线工具：文档扫描、图像处理、条码识别、护照与证件 MRZ 解析、Web TWAIN 与 PDF 处理，全部工具在浏览器本地运行，无需注册。"
+
+menu:
+  rail:
+    - name: "全部教程"
+      url: "/all-articles/"
+      weight: 10
+    - name: "在线演示工具"
+      url: "/demos/"
+      weight: 20
+    - name: "分类浏览"
+      url: "/categories/"
+      weight: 30
+    - name: "标签索引"
+      url: "/tags/"
+      weight: 40
+    - name: "站内搜索"
+      url: "/search/"
+      weight: 50
+    - name: "RSS 订阅"
+      url: "/feed.xml"
+      weight: 60

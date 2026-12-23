@@ -1,0 +1,39 @@
+{{- /* 服务端渲染的分页条：上一页 / 页码 / 下一页，带 rel=prev/next，首页/末页与当前页附近用省略号收拢 */ -}}
+{{- $pag := .Paginator -}}
+{{- if gt $pag.TotalPages 1 }}
+<nav class="pagination" aria-label="分页导航">
+  {{- if $pag.HasPrev }}
+  <a class="pg-btn pg-prev" href="{{ $pag.Prev.URL }}" rel="prev">← 上一页</a>
+  {{- else }}
+  <span class="pg-btn pg-prev is-disabled" aria-disabled="true">← 上一页</span>
+  {{- end }}
+
+  <ul class="pg-nums">
+    {{- $cur := $pag.PageNumber -}}
+    {{- $total := $pag.TotalPages -}}
+    {{- $last := 0 -}}
+    {{- range $pag.Pagers -}}
+      {{- $n := .PageNumber -}}
+      {{- $visible := or (eq $n 1) (eq $n $total) (and (ge $n (sub $cur 2)) (le $n (add $cur 2))) -}}
+      {{- if $visible -}}
+        {{- if and (gt $last 0) (gt (sub $n $last) 1) }}
+    <li class="pg-gap" aria-hidden="true">…</li>
+        {{- end }}
+        {{- if eq $n $cur }}
+    <li><span class="pg-num is-current" aria-current="page">{{ $n }}</span></li>
+        {{- else }}
+    <li><a class="pg-num" href="{{ .URL }}">{{ $n }}</a></li>
+        {{- end }}
+        {{- $last = $n -}}
+      {{- end -}}
+    {{- end }}
+  </ul>
+
+  {{- if $pag.HasNext }}
+  <a class="pg-btn pg-next" href="{{ $pag.Next.URL }}" rel="next">下一页 →</a>
+  {{- else }}
+  <span class="pg-btn pg-next is-disabled" aria-disabled="true">下一页 →</span>
+  {{- end }}
+  <p class="pg-total">第 {{ $cur }} / {{ $total }} 页 · 共 {{ $pag.TotalNumberOfElements }} 篇</p>
+</nav>
+{{- end }}

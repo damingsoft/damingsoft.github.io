@@ -1,0 +1,15 @@
+{{- /*
+  「本文要点」摘要块，渲染在文章正文之前 —— AEO 层面的两件事：
+  1. 让读者 5 秒内判断这篇值不值得读；
+  2. 给 AI 引擎一段自足的、可直接引用的答案段落。
+  description 优先（作者手写），没有就退回正文首段。用 <p> 而不是 <ul>：
+  这是一段话，不为了视觉拆成项目符号。
+*/ -}}
+{{- $summary := .Description | default (.Summary | plainify) -}}
+{{- $summary = $summary | plainify | strings.TrimSpace | replaceRE `\s+` " " -}}
+{{- if $summary -}}
+<aside class="post-summary" aria-label="本文要点">
+  <p class="post-summary-label">本文要点</p>
+  <p class="post-summary-text">{{ $summary | truncate 260 }}</p>
+</aside>
+{{- end -}}

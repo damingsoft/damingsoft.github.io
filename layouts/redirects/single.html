@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>页面已移动</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="{{ .Params.redirect_to | absURL }}">
+  <meta http-equiv="refresh" content="0; url={{ .Params.redirect_to | relURL }}">
+  <script>location.replace({{ .Params.redirect_to | relURL }} + location.search + location.hash);</script>
+</head>
+<body>
+  <p>页面已迁移至 <a href="{{ .Params.redirect_to | relURL }}">{{ .Params.redirect_to }}</a>。</p>
+</body>
+</html>

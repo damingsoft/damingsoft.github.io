@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="{{ if .IsHome }}page-home{{ else if and .IsPage (eq .Section "posts") }}page-post{{ else if eq .Kind "term" }}page-term{{ else }}page-{{ .Type | default .Kind }}{{ end }}">
+  {{ partial "dm-header.html" . }}
+  <main id="content" class="site-main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "dm-footer.html" . }}
+  {{- $js := resources.Get "js/site.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

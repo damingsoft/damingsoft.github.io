@@ -1,0 +1,8 @@
+{{- /* FAQPage。只有页面 front matter 写了 faq 列表才输出，与页面上可见的问答同一份数据 */ -}}
+{{- if .Params.faq -}}
+{{- $qs := slice -}}
+{{- range .Params.faq -}}
+  {{- $qs = $qs | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $qs | jsonify | safeJS }}</script>
+{{- end -}}

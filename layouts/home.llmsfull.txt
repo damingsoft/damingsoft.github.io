@@ -1,0 +1,28 @@
+{{- /*
+  /llms-full.txt —— 全部已发布文章的正文语料，给已经决定引用本站内容的 AI 引擎。
+  与 codepool 的 llms-full.txt 同构：
+    - 收录每篇文章的标题、永久链接、日期、分类、摘要与正文；
+    - 正文去掉代码块（<pre>）—— 代码不是用来被引用成答案的，去掉也避免文件变成代码倾倒；
+    - 图片和视频无法作为文本引用，plainify 时一并丢弃。
+*/ -}}
+{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+# 大名维森软件开发者博客 — 文章正文语料
+
+> 面向中文开发者的技术教程正文：文档扫描、图像处理、条码识别、MRZ 证件解析、Web TWAIN 与 PDF 处理。
+> 共 {{ len $posts }} 篇，按发布时间倒序。代码块已移除；每篇的 Markdown 全文见文章 URL 后加 index.md。
+> 索引与工具清单见 {{ "llms.txt" | relURL | absURL }}
+
+{{ range $posts }}
+---
+
+## {{ .Title | replaceRE `\s+` " " }}
+
+- 链接：{{ .Permalink }}
+- 发布：{{ .Date.Format "2006-01-02" }}
+{{- with .GetTerms "category" }} · 分类：{{ (index . 0).LinkTitle }}{{ end }}
+{{- with .GetTerms "tag" }} · 标签：{{ range $i, $t := . }}{{ if $i }}、{{ end }}{{ $t.LinkTitle }}{{ end }}{{ end }}
+
+{{ .Description | default (.Summary | plainify) | plainify | strings.TrimSpace | replaceRE `\s+` " " }}
+
+{{ .Content | replaceRE `(?s)<pre.*?</pre>` " " | plainify | replaceRE `\s+` " " | strings.TrimSpace }}
+{{ end }}

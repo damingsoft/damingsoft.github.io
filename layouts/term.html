@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- $isCat := eq .Data.Plural "category" -}}
+{{- $parentName := cond $isCat "分类" "标签" -}}
+{{- $parentURL := cond $isCat ("categories/" | relURL) ("tags/" | relURL) -}}
+{{ partial "breadcrumb.html" (dict "items" (slice (dict "name" "首页" "url" "/") (dict "name" $parentName "url" $parentURL) (dict "name" .Title))) }}
+{{- $pag := .Paginator -}}
+<div class="cp-wrap">
+  <header class="page-head">
+    <h1 class="page-title">{{ if $isCat }}分类：{{ .Title }}{{ else }}标签：{{ .Title }}{{ end }}</h1>
+    <p class="page-lede">共 {{ $pag.TotalNumberOfElements }} 篇教程，按发布时间倒序排列。</p>
+  </header>
+
+  <div class="cp-cols">
+    <div class="cp-main">
+      {{- if $isCat }}{{ partial "category-chips.html" (dict "active" .Title) }}{{ end }}
+      <ul class="post-list">
+        {{- range $pag.Pages }}
+        {{ partial "post-card.html" . }}
+        {{- end }}
+      </ul>
+      {{ partial "pagination.html" . }}
+    </div>
+    <aside class="cp-rail">{{ partial "right-panel.html" . }}</aside>
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,17 @@
+{{- /*
+  返回按文章数倒序分类列表：slice of dict{name,count,url}。
+  分类词条页的 URL 取自 Hugo 实际生成的 term 页面（site.GetPage），
+  取不到时才退回手拼，避免大小写/空格导致链接落空。
+*/ -}}
+{{- $cats := slice -}}
+{{- range $name, $weights := site.Taxonomies.category -}}
+  {{- $url := "" -}}
+  {{- with site.GetPage (printf "/category/%s" $name) -}}
+    {{- $url = .RelPermalink -}}
+  {{- end -}}
+  {{- if not $url -}}
+    {{- $url = printf "category/%s/" ($name | urlize) | relURL -}}
+  {{- end -}}
+  {{- $cats = $cats | append (dict "name" $name "count" (len $weights) "url" $url) -}}
+{{- end -}}
+{{- return (sort $cats "count" "desc") -}}

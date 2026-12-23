@@ -1,0 +1,15 @@
+{{- /* 文章清单 ItemList。入参：dict "posts" <pages> "name" "description" */ -}}
+{{- $items := slice -}}
+{{- range $i, $p := .posts -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" $p.Title "url" $p.Permalink) -}}
+{{- end -}}
+{{- $list := dict
+  "@context" "https://schema.org"
+  "@type" "ItemList"
+  "name" .name
+  "description" (.description | default "" | plainify | strings.TrimSpace | replaceRE `\s+` " ")
+  "itemListOrder" "https://schema.org/ItemListOrderDescending"
+  "numberOfItems" (len .posts)
+  "itemListElement" $items
+-}}
+<script type="application/ld+json">{{ $list | jsonify | safeJS }}</script>

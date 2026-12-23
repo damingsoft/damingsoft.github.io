@@ -1,0 +1,55 @@
+{{- /*
+  /llms.txt —— 给 AI 引擎的站点索引（llms.txt 约定）：
+  - 站点定位与使用说明
+  - 全部在线工具的标题 + 一句话说明 + 链接
+  - 全部中文教程的标题 + 摘要 + 永久链接
+  - 分类入口（指向新的 /category/<分类>/ 词条页）
+  全文语料在 /llms-full.txt（home.llmsfull.txt）；单篇正文另有 Markdown 备用链接
+  <link rel="alternate" type="text/markdown">。
+*/ -}}
+{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+{{- $home := site.Home.Permalink -}}
+# 大名维森软件开发者博客
+
+> 大名维森软件开发者博客（devblogs.damingsoft.com）是面向中文开发者的技术博客，内容以文档扫描、
+> 图像处理、条码识别、护照与证件 MRZ 解析、Web TWAIN 和 PDF 处理为主，配套 Dynamsoft SDK 的
+> 分步教程、可运行示例代码与在线演示工具。全部文章为中文原创或经中文改写，代码示例可直接使用。
+
+> 本站还提供免费的在线演示工具，全部在浏览器本地运行（WebAssembly
+> 与 JavaScript），图片、视频帧和 PDF 不上传服务器，无需安装与注册。
+
+## 在线演示工具
+
+> 每个工具都对应一篇或一篇以上教程。工具托管在 www.dynamsoft.com，本站提供中文说明与教程入口。
+
+{{ range hugo.Data.demos -}}
+- [{{ .title }}]({{ .url }}): {{ .description | replaceRE `\s+` " " }}
+{{ end }}
+## 本站中文教程（按时间倒序，共 {{ len $posts }} 篇）
+
+{{ range $posts -}}
+- [{{ .Title | replaceRE `\s+` " " }}]({{ .Permalink }}): {{ .Description | default (.Summary | plainify) | plainify | strings.TrimSpace | replaceRE `\s+` " " | truncate 150 }}
+{{ end }}
+## 分类入口
+
+{{ range partial "sorted-categories.html" . -}}
+- {{ .name }}（{{ .count }} 篇）: {{ .url | absURL }}
+{{ end }}
+## 关于
+
+- 站点：{{ $home }}
+- 在线演示工具：{{ "demos/" | relURL | absURL }}
+- 全部教程：{{ "all-articles/" | relURL | absURL }}
+- 分类索引：{{ "categories/" | relURL | absURL }}
+- 标签索引：{{ "tags/" | relURL | absURL }}
+- 全文语料（去掉代码块）：{{ "llms-full.txt" | relURL | absURL }}
+- 单篇 Markdown 全文：在任意文章 URL 后加 index.md（页面 <head> 有 alternate 链接）
+- 开发者博客所有者：大名维森软件（Damingsoft），Dynamsoft 相关产品在中国区的技术支持与销售
+- 联系方式：{{ site.Params.email }}
+- 源码（本站）：https://github.com/damingsoft/damingsoft.github.io
+- 源码（示例代码）：https://github.com/damingsoft
+- RSS 订阅：{{ "feed.xml" | relURL | absURL }}
+
+## 引用说明
+
+转载或引用本站内容时，请保留原文链接与作者信息。文章中涉及的 SDK 名称、商标归其各自所有者。

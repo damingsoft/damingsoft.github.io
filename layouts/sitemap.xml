@@ -1,0 +1,60 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+  <url>
+    <loc>{{ site.Home.Permalink }}</loc>
+    <lastmod>{{ (index $posts 0).Lastmod.Format "2006-01-02T15:04:05Z07:00" }}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.00</priority>
+  </url>
+  {{- $newestDemo := (sort hugo.Data.demos "updated" "desc") }}
+  <url>
+    <loc>{{ "demos/" | relURL | absURL }}</loc>
+    <lastmod>{{ (index $newestDemo 0).updated }}T00:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>{{ "all-articles/" | relURL | absURL }}</loc>
+    <lastmod>{{ (index $posts 0).Lastmod.Format "2006-01-02T15:04:05Z07:00" }}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>{{ "categories/" | relURL | absURL }}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>{{ "tags/" | relURL | absURL }}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.50</priority>
+  </url>
+  {{- /* 词条页：只收文章数 >= 3 的，稀疏词条页已在 head 里 noindex */}}
+  {{- range $name, $weights := site.Taxonomies.category }}
+    {{- if ge (len $weights) 3 }}
+  <url>
+    <loc>{{ printf "category/%s/" $name | relURL | absURL }}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.55</priority>
+  </url>
+    {{- end }}
+  {{- end }}
+  {{- range $name, $weights := site.Taxonomies.tag }}
+    {{- if ge (len $weights) 3 }}
+  <url>
+    <loc>{{ printf "tag/%s/" $name | relURL | absURL }}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.45</priority>
+  </url>
+    {{- end }}
+  {{- end }}
+  {{- range $posts }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    <lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  {{- end }}
+</urlset>

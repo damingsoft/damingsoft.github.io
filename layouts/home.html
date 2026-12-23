@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{- /* 首页 hub：hero 场景标签 + 最新 6 篇教程 + 按需浏览入口 + 右侧栏。
+         分页文章流在 /all-articles/，不再铺在首页（对齐 codepool 的 hub 结构）。 */ -}}
+{{ partial "home-banner.html" . }}
+<div class="cp-wrap">
+  <div class="cp-cols">
+    <div class="cp-main">
+      <section class="home-section" aria-labelledby="home-latest-title">
+        <div class="section-head">
+          <h2 class="section-title" id="home-latest-title">最新教程</h2>
+          <a class="section-all" href="{{ "all-articles/" | relURL }}">全部教程 →</a>
+        </div>
+        <ul class="post-list">
+          {{- range first 6 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+          {{ partial "post-card.html" . }}
+          {{- end }}
+        </ul>
+      </section>
+
+      <section class="home-hubs" aria-labelledby="home-hubs-title">
+        <div class="section-head">
+          <h2 class="section-title" id="home-hubs-title">按需浏览</h2>
+        </div>
+        <div class="hub-grid">
+          <a class="hub-card" href="{{ "all-articles/" | relURL }}">
+            <span class="hub-title">全部教程</span>
+            <span class="hub-desc">所有已发布的中文教程，按时间倒序排列，可按分类筛选。</span>
+          </a>
+          <a class="hub-card" href="{{ "demos/" | relURL }}">
+            <span class="hub-title">在线演示工具</span>
+            <span class="hub-desc">免费在线工具：扫码、生成、文档处理与调试题，全部在浏览器本地运行。</span>
+          </a>
+          <a class="hub-card" href="{{ "categories/" | relURL }}">
+            <span class="hub-title">按分类浏览</span>
+            <span class="hub-desc">条码扫描、文档扫描、数据捕获、文字识别等分类下的全部文章。</span>
+          </a>
+          <a class="hub-card" href="{{ "tags/" | relURL }}">
+            <span class="hub-title">标签索引</span>
+            <span class="hub-desc">按技术栈与主题标签定位文章，例如 JavaScript、Android、TWAIN、MRZ。</span>
+          </a>
+        </div>
+      </section>
+    </div>
+    <aside class="cp-rail">{{ partial "right-panel.html" . }}</aside>
+  </div>
+</div>
+{{ end }}
