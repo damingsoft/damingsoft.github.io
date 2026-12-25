@@ -114,3 +114,7 @@
       line: 同一张图上对比经典形状规则与神经网络定位，再看生产列表
     - slug: pdf417-error-correction-visualizer
       line: 损伤 PDF417 符号，看它的纠错预算如何耗尽
+    - slug: barcode-physics-lab
+      line: 18 种载体、39 种码制的 3D 物理压力测试，调损伤、反光与光照
+    - slug: warehouse-drone-barcode-simulator
+      line: 无人机盘点仿真，对比实时 720p 快扫与高分辨率静态拍摄

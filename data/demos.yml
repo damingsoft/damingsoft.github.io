@@ -127,21 +127,23 @@
 
 - slug: mrz-scanner
   title: 在线 MRZ 与护照扫描器
-  title_en: Online MRZ & Passport Scanner
+  title_en: Online MRZ & Passport Scanner + MRZ Text Checker & Benchmark
   category: scanner
   url: https://www.dynamsoft.com/codepool/demos/mrz-scanner/
   image: /assets/demos/mrz-scanner.jpg
   description: >-
     识别护照与身份证件上的 MRZ 机读区文字，解析成姓名、国籍、证件号码、有效期等结构化字段，
-    同时检测证件边框并裁剪出证件照；输入可以是图片、PDF、多页 TIFF 或摄像头实时取景，
-    还能把一整套合成数据集按生成时的真值跑一遍基准评测。
+    同时检测证件边框并裁剪出证件照；输入可以是图片、PDF、多页 TIFF 或摄像头实时取景。
+    也可以直接粘贴 TD1、TD2 或 TD3 格式的 MRZ 文本做格式与校验位检查，或把一整套
+    合成数据集按生成时的真值跑一遍逐字段基准评测，给出每张图的准确率与生成条件。
   capabilities:
     - MRZ
     - 护照
     - 证件照提取
     - PDF / TIFF
+    - MRZ 文本校验
     - 基准测试
-  updated: '2026-09-21'
+  updated: '2026-11-30'
   tutorial: https://www.dynamsoft.com/codepool/extract-structured-data-photos-from-passports-javascript.html
   related_posts:
     - /passport-mrz-scanner-javascript/
@@ -149,6 +151,7 @@
     - /electron-passport-scanner-desktop-app/
     - /usb-camera-android-mrz-scanner/
     - /oracle-apex-mrz-scanner/
+    - /icao-9303-mrz-generator-javascript/
 
 - slug: multi-document-capture
   title: 在线多页文档扫描器
@@ -307,7 +310,7 @@
     - 应用标识符
     - 校验位
     - 条码
-  updated: '2026-09-16'
+  updated: '2026-11-30'
   tutorial: https://www.dynamsoft.com/codepool/scan-and-parse-gs1-barcode.html
   related_posts:
     - /gs1-barcode-scanner-application-identifiers/
@@ -753,6 +756,7 @@
     - 损伤分析
     - 受损 QR 修复
   updated: '2026-11-03'
+  tutorial: https://www.dynamsoft.com/codepool/qr-code-error-correction-visualizer.html
   related_posts:
     - /barcode-structure-diagram/
     - /qr-code-reading-benchmark-and-comparison/
@@ -894,3 +898,61 @@
   tutorial: https://www.dynamsoft.com/codepool/vcard-qrcode-generation-and-scanning-javascript.html
   related_posts:
     - /vcard-qrcode-generation-and-scanning-javascript/
+
+- slug: barcode-physics-lab
+  title: 在线 3D 条码物理实验室
+  title_en: Free Online 3D Barcode Physics Lab
+  category: developer-tools
+  url: https://www.dynamsoft.com/codepool/demos/barcode-physics-lab/
+  image: /assets/demos/barcode-physics-lab.jpg
+  description: >-
+    在浏览器里搭一座 3D 条码材质与物理压力测试台：药瓶、褶皱软袋、激光蚀刻金属、卷曲小票、
+    PCB 与晶圆等 18 种真实载体承载 39 种条码制式，印在真实几何曲面上由 Dynamsoft Barcode Reader
+    实时解码。可拖动调节物理损伤、褶皱、反光眩光、光照与对焦，对比多套解码模板的差异；
+    支持刚体物理托盘里的抓取、抛掷与摇晃，也能在 Build 模式用货架板、立柱与背板搭出自定义
+    货架并贴标测试，实时给出真值对账与难度分，最后导出 PNG 截图、场景 JSON 或可直接运行的
+    Agent Prompt。
+  capabilities:
+    - 18 种载体
+    - 39 种码制
+    - 损伤与光学
+    - 物理沙盒与搭建
+    - 模板对比
+    - PNG / JSON 导出
+  updated: '2026-12-24'
+  related_posts:
+    - /barcode-scanability-analyzer/
+    - /barcode-parameter-tuner/
+    - /javascript-barcode-qrcode-generator/
+    - /barcode-benchmark-credibility-and-synthetic-dataset/
+
+- slug: warehouse-drone-barcode-simulator
+  title: 在线仓储无人机条码仿真测试
+  title_en: Free Online Warehouse Drone Barcode Simulator
+  category: developer-tools
+  url: https://www.dynamsoft.com/codepool/demos/warehouse-drone-barcode-simulator/
+  image: /assets/demos/warehouse-drone-barcode-simulator.jpg
+  description: >-
+    基于物理的仓储无人机盘点仿真：无人机沿货架通道飞行，Code 128 库位标签、GS1-128 SSCC
+    托盘标签与纸箱上的 QR Code、Data Matrix 都是真实编码的条码。模式 A 按 640×360、
+    1280×720 或 1920×1080 实时画面用轻量端侧模板快扫；模式 B 在同一机位渲染 2560×1440
+    或 3840×2160 高清静态图，交给重量级模板解码。可滑块调节巡航速度带来的运动模糊、
+    拍摄距离与缠绕膜反光，调整相机高度、俯仰与偏航（也可直接在 3D 画面里拖拽视角），
+    记分卡同时给出两条管线的识读数、画面内真值与实测解码耗时，支持导出当前帧 PNG、
+    参数 JSON 以及各自 DBR 模板的导出与再导入。全程在浏览器本地运行，不上传数据。
+  capabilities:
+    - 无人机盘点
+    - 3D 仿真
+    - 720p 与高分辨率对比
+    - 运动模糊
+    - 缠绕膜反光
+    - 解码延迟
+    - 模板导入导出
+  updated: '2026-12-24'
+  # 上游配套英文教程 warehouse-drone-barcode-scanning-simulator.html 仍为 published: false（404），
+  # 暂不填 tutorial 以免产生死链，待上游发布后再补。
+  related_posts:
+    - /take-high-resolution-photo-in-the-browser/
+    - /web-live-barcode-benchmark-dynamsoft-vs-scandit/
+    - /barcode-parameter-tuner/
+    - /barcode-benchmark-credibility-and-synthetic-dataset/
