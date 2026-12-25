@@ -949,8 +949,7 @@
     - 解码延迟
     - 模板导入导出
   updated: '2026-12-24'
-  # 上游配套英文教程 warehouse-drone-barcode-scanning-simulator.html 仍为 published: false（404），
-  # 暂不填 tutorial 以免产生死链，待上游发布后再补。
+  tutorial: https://www.dynamsoft.com/codepool/warehouse-drone-barcode-scanning-simulator.html
   related_posts:
     - /take-high-resolution-photo-in-the-browser/
     - /web-live-barcode-benchmark-dynamsoft-vs-scandit/
